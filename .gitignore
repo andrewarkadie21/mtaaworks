@@ -1,0 +1,16 @@
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Laravel
+backend/vendor/
+backend/.env
+backend/storage/*.key
+
+# Python
+ml-service/venv/
+ml-service/__pycache__/
+*.pyc
+
+# General
+.DS_Store
