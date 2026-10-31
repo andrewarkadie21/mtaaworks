@@ -1,0 +1,61 @@
+request_id,category,language,text
+CR-PLUM-02,Plumbing,English,"My kitchen sink has been leaking for a while and its increasing my water bill. Need someone to fix it immediately. I am located in Kilimani, Nairobi."
+CR-PLUM-07,Plumbing,English,The water supply keeps going on and off. Someone come have a look.
+CR-PLUM-12,Plumbing,Swahili,Natafuta mtu wa kufunga mabomba katika nyumba mpya.
+CR-PLUM-14,Plumbing,Swahili,Choo changu hakivuti maji vizuri.
+CR-PLUM-15,Plumbing,Sheng,"Nadai msee wa kuunda shower, leo kama inawezekana."
+CR-PLUM-18,Plumbing,Sheng,"Wadau sink imeblock kabisa, maji haiendi."
+CR-ELEC-06,Electrical Work,English,Anyone experienced with electric shower installation? I need one fitted in my apartment.
+CR-ELEC-07,Electrical Work,English,Need someone to install a backup power system for my small shop.
+CR-ELEC-08,Electrical Work,Swahili,"Habari, natafuta fundi wa kurekebisha stima ambazo zinakatika mara kwa mara nyumbani."
+CR-ELEC-12,Electrical Work,Swahili,Kuna mtu anayefanya usakinishaji wa paneli za sola kwa nyumba? Ningependa kujua gharama.
+CR-ELEC-15,Electrical Work,Sheng,"Guys, nataka kufungiwa CCTV kwa shop yangu. Anyone with reasonable rates?"
+CR-ELEC-17,Electrical Work,Sheng,Kuna fundi wa kurekebisha gate motor? Gate inakataa kufunguka na remote.
+CR-CARP-02,Carpentry,English,Anyone who repairs broken dining chairs and wooden tables?
+CR-CARP-04,Carpentry,English,Who makes study desks for university students?
+CR-CARP-09,Carpentry,Swahili,Kuna mtu anayetengeneza meza za ofisini kwa bei nafuu?
+CR-CARP-10,Carpentry,Swahili,Mlango wangu wa mbao umeharibika chini. Naomba fundi wa kuurekebisha.
+CR-CARP-18,Carpentry,Sheng,"Guys, kuna mtu anatengeneza custom shoe racks? Nataka yenye inaweza fit kwa space ndogo."
+CR-CARP-19,Carpentry,Sheng,"Nahitaji msee wa kurepair kitchen cabinet doors, zingine hazifungi vizuri."
+CR-TAIL-03,Tailoring,English,I need someone to sew matching outfits for a family event. Please share your rates.
+CR-TAIL-07,Tailoring,English,Looking for someone to make curtains according to my window measurements.
+CR-TAIL-11,Tailoring,Swahili,Nahitaji mapazia yaliyoshonwa kulingana na vipimo vya madirisha yangu.
+CR-TAIL-14,Tailoring,Swahili,Naomba mtu wa kushona mashuka na pillowcases kwa vipimo maalum.
+CR-TAIL-15,Tailoring,Sheng,"Guys, zip ya jeans yangu imejam. Kuna mtu anaweza kuireplace haraka?"
+CR-TAIL-19,Tailoring,Sheng,"Wasee, naweza pata mtu wa kushona cushion covers za sofa yangu? Niko na material tayari."
+CR-GRAP-02,Graphic Design,English,Looking for someone to create a logo for my new clothing brand.
+CR-GRAP-06,Graphic Design,English,Anyone who designs company profiles and business proposal layouts?
+CR-GRAP-11,Graphic Design,Swahili,Naomba mtu wa kutengeneza banner ya duka langu kwa ajili ya kuchapisha.
+CR-GRAP-14,Graphic Design,Swahili,Nahitaji picha za matangazo ya bidhaa zangu kwa ajili ya WhatsApp Business.
+CR-GRAP-16,Graphic Design,Sheng,"Wasee, who can make clean Instagram flyers za biashara yangu? Nataka designs several kwa mwezi."
+CR-GRAP-18,Graphic Design,Sheng,Anyone who can design a simple website banner na social media cover photos? Bei ikuwe ya mkulima.
+CR-HAIR-01,Hairdressing & Salon Services,English,I want someone who can do knotless braids and provide their own braiding hair.
+CR-HAIR-06,Hairdressing & Salon Services,English,I need someone who can do dreadlocks at home.
+CR-HAIR-09,Hairdressing & Salon Services,Swahili,Kuna mtaalamu wa kutengeneza nywele za asili bila kutumia kemikali kali?
+CR-HAIR-14,Hairdressing & Salon Services,Swahili,Kuna mtu anayeweza kunipunguzia nywele?
+CR-HAIR-16,Hairdressing & Salon Services,Sheng,"Natafuta makeup artist wa kucome home early morning, niko na event."
+CR-HAIR-20,Hairdressing & Salon Services,Sheng,"Guys, kuna mtu anafanya gel nails na nail art? Nataka design simple ya birthday."
+CR-HOUS-04,House Cleaning,English,Does anyone offer professional sofa and mattress cleaning? I'd like to remove some old stains.
+CR-HOUS-06,House Cleaning,English,I want someone to deep-clean my apartment before my family visits this weekend.
+CR-HOUS-08,House Cleaning,Swahili,Natafuta mtu wa kufanya usafi wa nyumba nzima kabla ya wageni kufika.
+CR-HOUS-09,House Cleaning,Swahili,Naomba mtu wa kusafisha nyumba baada ya sherehe. Kuna vyombo vingi na sehemu za kukaa zinahitaji kusafishwa.
+CR-HOUS-19,House Cleaning,Sheng,Anyone who can clean water tanks za nyumba? Nataka mtu mwenye anajua hiyo kazi vizuri.
+CR-HOUS-20,House Cleaning,Sheng,"Niaje, kuna mtu anafanya compound cleaning na kuondoa majani, cobwebs na uchafu kwa verandah?"
+CR-MOVI-05,Moving & Errand Services,English,Looking for a reliable errand runner who can collect stock from suppliers and deliver orders to customers for my online shop.
+CR-MOVI-07,Moving & Errand Services,English,"Can anyone help transport event equipment, including chairs, tables and a sound system, to a venue?"
+CR-MOVI-08,Moving & Errand Services,Swahili,Natafuta mtu wa kunisaidia kuhamisha mizigo ya hosteli kwenda nyumbani wakati wa likizo.
+CR-MOVI-10,Moving & Errand Services,Swahili,Kuna mtu anayeweza kuninunulia dawa zilizoandikwa na daktari kwenye duka la dawa na kuniletea?
+CR-MOVI-15,Moving & Errand Services,Sheng,"Niaje wasee, nimebuy washing machine na nataka mtu wa kuipick kutoka kwa seller na kuileta kwangu. Kuna transport?"
+CR-MOVI-18,Moving & Errand Services,Sheng,"Wasee, niko na online shop na nahitaji mtu wa kudeliver orders kwa customers several times a week"
+CR-PAIN-02,Painting,English,Who does decorative wall finishes and textured paint? Need help asap.
+CR-PAIN-05,Painting,English,I want someone to paint murals in a children's playroom.
+CR-PAIN-12,Painting,Swahili,Kuna fundi wa kupaka rangi ya nje ya nyumba inayostahimili mvua na jua?
+CR-PAIN-13,Painting,Swahili,Natafuta mtu wa kupaka rangi dari na kurekebisha sehemu zenye madoa.
+CR-PAIN-16,Painting,Sheng,Kuna msee anaweza kufanya feature wall ya sitting room? Niko na colour idea.
+CR-PAIN-18,Painting,Sheng,Nani ako na fundi wa kupaint shop branding kwa colours za biashara?
+CR-PHON-01,Phone/Laptop Repair,English,Anyone around Nairobi who can fix a laptop that keeps overheating? Mine gets really hot even when I'm just browsing.
+CR-PHON-03,Phone/Laptop Repair,English,My laptop has become painfully slow lately. Any recommendations for someone who can upgrade the RAM or SSD?
+CR-PHON-13,Phone/Laptop Repair,Swahili,Naomba kujua kama kuna mtu anayerekebisha keyboard za laptop. Baadhi ya buttons hazifanyi kazi.
+CR-PHON-14,Phone/Laptop Repair,Swahili,Kuna mtu anaweza kunisaidia kuweka backup ya files zangu ili nisizipoteze simu ikiharibika?
+CR-PHON-15,Phone/Laptop Repair,Sheng,"Niaje wasee, tenje yangu storage imejaa na apps zinaanza kukataa kufunguka. Kuna mtu anaweza kusaidia kuisafisha bila kupoteza data?"
+CR-PHON-17,Phone/Laptop Repair,Sheng,Kuna mtu anaflash Android phones ama kusaidia kurekebisha software issues? Simu yangu imekwama kwa startup screen.
