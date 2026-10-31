@@ -9,8 +9,9 @@ function ProtectedRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-slate-500">Loading...</p>
+      <div className="min-h-svh flex items-center justify-center bg-bg" role="status">
+        <span className="size-8 animate-spin rounded-full border-4 border-brand-soft border-t-brand" aria-hidden="true" />
+        <span className="sr-only">Loading...</span>
       </div>
     )
   }
