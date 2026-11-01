@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Alert, AuthLayout, Button, Field } from '../components/ui';
 
 export default function Login() {
   const { login } = useAuth();
@@ -31,44 +30,60 @@ export default function Login() {
   }
 
   return (
-    <AuthLayout title="Karibu tena" subtitle="Log in to find trusted help or your next job in the mtaa.">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate={false}>
-        {errors.general && <Alert>{errors.general[0]}</Alert>}
+    <div className="min-h-screen flex items-center justify-center bg-slate-100 px-4">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-md bg-white rounded-lg shadow-md p-8 space-y-4"
+      >
+        <h1 className="text-2xl font-semibold text-slate-800">Log in</h1>
 
-        <Field
-          label="Email"
-          type="email"
-          name="email"
-          autoComplete="email"
-          inputMode="email"
-          value={form.email}
-          onChange={handleChange}
-          required
-          error={errors.email?.[0]}
-        />
+        {errors.general && (
+          <p className="text-red-600 text-sm">{errors.general[0]}</p>
+        )}
 
-        <Field
-          label="Password"
-          type="password"
-          name="password"
-          autoComplete="current-password"
-          value={form.password}
-          onChange={handleChange}
-          required
-          error={errors.password?.[0]}
-        />
+        <div>
+          <label className="block text-sm font-medium text-slate-700">Email</label>
+          <input
+            type="email"
+            name="email"
+            value={form.email}
+            onChange={handleChange}
+            required
+            className="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"
+          />
+          {errors.email && <p className="text-red-600 text-sm">{errors.email[0]}</p>}
+        </div>
 
-        <Button type="submit" disabled={submitting} className="mt-2 w-full">
+        <div>
+          <label className="block text-sm font-medium text-slate-700">Password</label>
+          <input
+            type="password"
+            name="password"
+            value={form.password}
+            onChange={handleChange}
+            required
+            className="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"
+          />
+          {errors.password && (
+            <p className="text-red-600 text-sm">{errors.password[0]}</p>
+          )}
+        </div>
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="w-full bg-slate-800 text-white rounded-md py-2 font-medium disabled:opacity-50"
+        >
           {submitting ? 'Logging in...' : 'Log in'}
-        </Button>
+        </button>
 
-        <p className="text-center text-muted">
-          {"Don't have an account? "}
-          <Link to="/register" className="font-semibold text-brand underline-offset-4 hover:underline">
-            Create one
+        <p className="text-sm text-slate-600 text-center">
+          Don't have an account?{' '}
+          <Link to="/register" className="text-slate-800 underline">
+            Register
           </Link>
         </p>
       </form>
-    </AuthLayout>
+    </div>
   );
 }
