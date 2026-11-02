@@ -66,9 +66,9 @@ export default function MatchResults() {
                 {data.job.budget && <span className="rounded-full bg-[#fef3c7] px-3 py-1 text-sm font-bold text-[#1c1917]">KES {data.job.budget}</span>}
               </div>
               <p className="mt-3 leading-relaxed text-[#57534e]">{data.job.description}</p>
-              {(data.job.location || data.job.budget) && (
+              {data.job.location && (
                 <div className="mt-4 flex flex-wrap gap-3 text-sm text-[#57534e]">
-                  {data.job.location && <span className="inline-flex items-center gap-1.5"><MapPin className="size-4 text-[#0f5132]" aria-hidden="true" />{data.job.location}</span>}
+                  <span className="inline-flex items-center gap-1.5"><MapPin className="size-4 text-[#0f5132]" aria-hidden="true" />{data.job.location}</span>
                 </div>
               )}
             </section>
@@ -112,4 +112,8 @@ export default function MatchResults() {
       </main>
     </div>
   );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

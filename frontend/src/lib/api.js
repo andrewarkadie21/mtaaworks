@@ -41,4 +41,9 @@ export const api = {
     request('/login', { method: 'POST', body: JSON.stringify(payload) }),
   logout: () => request('/logout', { method: 'POST' }),
   me: () => request('/me'),
+  createJob: (payload) =>
+    request('/jobs', { method: 'POST', body: JSON.stringify(payload) }),
+  myJobs: () => request('/jobs/mine'),
+  openJobs: () => request('/jobs'),
+  jobMatches: (id) => request(`/jobs/${id}/matches`),
 };
