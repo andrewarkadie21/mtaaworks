@@ -83,7 +83,7 @@ export default function MatchResults() {
                       <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0f5132]">{RANK_LABELS[index] || 'Match'}</p>
                       <h2 id={`match-${index}`} className="mt-1 text-lg font-bold capitalize">{match.category}</h2>
                     </div>
-                    <span className="shrink-0 rounded-full bg-[#e3efe8] px-3 py-1 text-xs font-semibold text-[#0f5132]">{(Number(match.score) * 100).toFixed(0)}% fit</span>
+                    
                   </div>
 
                   {match.workers.length === 0 ? (
