@@ -8,6 +8,8 @@ skill category for each request.
 Methods:
   - TF-IDF word-level and character-level baselines (keyword-based)
   - Pretrained multilingual sentence-embedding models, used as-is (no fine-tuning)
+  - Hybrid: embedding scores + TF-IDF (char) scores, each z-scored per request and
+    mixed with a weight chosen on the 140 TRAIN requests only (never on the eval 60)
 
 Run from the ml-service folder (venv active):
     python evaluate_baselines.py                     # TF-IDF + MiniLM + mE5-small
@@ -149,6 +151,27 @@ def embedding_similarity(profiles, requests, model_id, prefix):
     return r @ p.T
 
 
+def zscore_rows(cs):
+    """Standardise each request's 10 category scores so different methods are comparable."""
+    mean = cs.mean(axis=1, keepdims=True)
+    std = cs.std(axis=1, keepdims=True)
+    std[std == 0] = 1.0
+    return (cs - mean) / std
+
+
+def choose_weight(cs_emb, cs_tfidf, true_cats, categories, train_idx):
+    """Pick the embedding weight (0..1) that scores best on the TRAIN requests."""
+    z_e, z_t = zscore_rows(cs_emb), zscore_rows(cs_tfidf)
+    best = None
+    for w in np.linspace(0.0, 1.0, 11):
+        mixed = w * z_e + (1 - w) * z_t
+        m, _ = rank_metrics(mixed[train_idx], true_cats.loc[train_idx], categories)
+        key = (round(m["top1"], 4), round(m["mrr"], 4))
+        if best is None or key > best[0]:
+            best = (key, float(w))
+    return best[1]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="*", default=["minilm", "e5"],
@@ -167,22 +190,35 @@ def main():
     all_req = requests.copy()
     eval_idx = evl.index.values
 
-    methods = {}
-    methods["TF-IDF (word)"] = tfidf_similarity(profiles, train, all_req, "word", (1, 2))
-    methods["TF-IDF (char 3-5)"] = tfidf_similarity(profiles, train, all_req, "char_wb", (3, 5))
+    train_idx = train.index.values
+    true_cats = all_req["category"]
+
+    scores = {}  # method name -> (n_requests x n_categories) score matrix
+    sim_word = tfidf_similarity(profiles, train, all_req, "word", (1, 2))
+    sim_char = tfidf_similarity(profiles, train, all_req, "char_wb", (3, 5))
+    scores["TF-IDF (word)"] = category_scores(sim_word, profiles["category"], categories)
+    scores["TF-IDF (char 3-5)"] = category_scores(sim_char, profiles["category"], categories)
+
     for key in chosen:
         model_id, prefix = EMBEDDING_MODELS[key]
         print(f"Loading {model_id} ...")
-        methods[f"{key} (zero-shot)"] = embedding_similarity(profiles, all_req, model_id, prefix)
+        sim_e = embedding_similarity(profiles, all_req, model_id, prefix)
+        cs_e = category_scores(sim_e, profiles["category"], categories)
+        scores[f"{key} (zero-shot)"] = cs_e
+
+        w = choose_weight(cs_e, scores["TF-IDF (char 3-5)"], true_cats, categories, train_idx)
+        mixed = w * zscore_rows(cs_e) + (1 - w) * zscore_rows(scores["TF-IDF (char 3-5)"])
+        scores[f"hybrid {key}+char (w_emb={w:.1f})"] = mixed
 
     rows, lang_rows = [], []
-    for name, sim in methods.items():
-        cs = category_scores(sim, profiles["category"], categories)
-        m_eval, _ = rank_metrics(cs[eval_idx], all_req.loc[eval_idx, "category"], categories)
-        m_all, ranks_all = rank_metrics(cs, all_req["category"], categories)
+    for name, cs in scores.items():
+        m_eval, _ = rank_metrics(cs[eval_idx], true_cats.loc[eval_idx], categories)
+        m_all, ranks_all = rank_metrics(cs, true_cats, categories)
+        m_train, _ = rank_metrics(cs[train_idx], true_cats.loc[train_idx], categories)
         rows.append({
             "method": name,
             "top1_eval60": m_eval["top1"], "top3_eval60": m_eval["top3"], "mrr_eval60": m_eval["mrr"],
+            "top1_train140": m_train["top1"],
             "top1_all200": m_all["top1"], "top3_all200": m_all["top3"], "mrr_all200": m_all["mrr"],
         })
         for lang in sorted(all_req["language"].unique()):
@@ -193,15 +229,18 @@ def main():
 
     res = pd.DataFrame(rows)
     lang = pd.DataFrame(lang_rows).pivot(index="method", columns="language", values="top1")
-    res.to_csv(OUT_DIR / "baseline_results.csv", index=False)
-    lang.to_csv(OUT_DIR / "baseline_results_by_language.csv")
+    res.to_csv(OUT_DIR / "results_with_hybrid.csv", index=False)
+    lang.to_csv(OUT_DIR / "results_with_hybrid_by_language.csv")
 
     pd.set_option("display.width", 200)
-    print("\n=== Overall (60 held-out requests, and all 200 for the zero-shot methods) ===")
+    print("\n=== Overall ===")
+    print("Quote the *_eval60 columns: those 60 requests were never used to tune anything.")
+    print("train140 is where the hybrid weight was chosen; all200 includes those rows, so do not")
+    print("quote all200 for hybrid methods.\n")
     print(res.round(3).to_string(index=False))
     print("\n=== Top-1 accuracy by request language (all 200 requests) ===")
     print(lang.round(3).to_string())
-    print(f"\nSaved: {OUT_DIR / 'baseline_results.csv'}, {OUT_DIR / 'baseline_results_by_language.csv'}")
+    print(f"\nSaved: {OUT_DIR / 'results_with_hybrid.csv'}, {OUT_DIR / 'results_with_hybrid_by_language.csv'}")
 
 
 if __name__ == "__main__":
