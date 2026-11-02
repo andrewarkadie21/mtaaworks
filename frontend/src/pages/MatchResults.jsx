@@ -1,0 +1,115 @@
+import { useEffect, useState } from 'react';
+import { ArrowLeft, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
+import { api } from '../lib/api';
+
+const RANK_LABELS = ['Best match', '2nd match', '3rd match'];
+
+export default function MatchResults() {
+  const { id } = useParams();
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setLoading(true);
+    setError('');
+    api
+      .jobMatches(id)
+      .then(setData)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, [id]);
+
+  return (
+    <div className="min-h-svh bg-[#faf7f2] px-4 py-5 text-[#1c1917] sm:px-6 sm:py-8">
+      <main className="mx-auto flex w-full max-w-2xl flex-col gap-5">
+        <Link
+          to="/dashboard"
+          className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl px-3 text-sm font-semibold text-[#57534e] transition-colors hover:bg-[#e3efe8] hover:text-[#0f5132] focus-visible:outline-2 focus-visible:outline-[#0f5132]"
+        >
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          Back to dashboard
+        </Link>
+
+        <header className="flex items-start gap-3">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#0f5132] text-white">
+            <Sparkles className="size-5" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#0f5132]">Mtaa match</p>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Trusted people for your job</h1>
+          </div>
+        </header>
+
+        {loading && (
+          <div className="flex items-center gap-3 rounded-2xl border border-[#e7e2d9] bg-white p-5 text-[#57534e]" role="status">
+            <span className="size-5 animate-spin rounded-full border-2 border-[#e3efe8] border-t-[#0f5132]" aria-hidden="true" />
+            Finding the best matches...
+          </div>
+        )}
+
+        {error && (
+          <p role="alert" className="rounded-2xl border border-[#b42318]/30 bg-[#b42318]/10 p-4 text-sm text-[#b42318]">
+            {error}
+          </p>
+        )}
+
+        {data && (
+          <>
+            <section className="rounded-2xl border border-[#e7e2d9] bg-white p-5 shadow-[0_8px_30px_rgba(28,25,23,0.05)] sm:p-6" aria-labelledby="job-title">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#a8a29e]">Your request</p>
+                  <h2 id="job-title" className="text-xl font-bold">{data.job.title}</h2>
+                </div>
+                {data.job.budget && <span className="rounded-full bg-[#fef3c7] px-3 py-1 text-sm font-bold text-[#1c1917]">KES {data.job.budget}</span>}
+              </div>
+              <p className="mt-3 leading-relaxed text-[#57534e]">{data.job.description}</p>
+              {(data.job.location || data.job.budget) && (
+                <div className="mt-4 flex flex-wrap gap-3 text-sm text-[#57534e]">
+                  {data.job.location && <span className="inline-flex items-center gap-1.5"><MapPin className="size-4 text-[#0f5132]" aria-hidden="true" />{data.job.location}</span>}
+                </div>
+              )}
+            </section>
+
+            {data.message && <p className="rounded-xl bg-[#fef3c7] px-4 py-3 text-sm text-[#57534e]">{data.message}</p>}
+
+            <div className="flex flex-col gap-4">
+              {data.matches.map((match, index) => (
+                <section key={match.category} className="rounded-2xl border border-[#e7e2d9] bg-white p-5 shadow-[0_8px_30px_rgba(28,25,23,0.05)] sm:p-6" aria-labelledby={`match-${index}`}>
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0f5132]">{RANK_LABELS[index] || 'Match'}</p>
+                      <h2 id={`match-${index}`} className="mt-1 text-lg font-bold capitalize">{match.category}</h2>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-[#e3efe8] px-3 py-1 text-xs font-semibold text-[#0f5132]">{(Number(match.score) * 100).toFixed(0)}% fit</span>
+                  </div>
+
+                  {match.workers.length === 0 ? (
+                    <p className="mt-5 rounded-xl bg-[#faf7f2] px-4 py-3 text-sm text-[#57534e]">No available workers in this category yet.</p>
+                  ) : (
+                    <ul className="mt-4 flex flex-col gap-3">
+                      {match.workers.map((worker) => (
+                        <li key={worker.worker_profile_id} className="flex items-center justify-between gap-3 rounded-xl border border-[#e7e2d9] p-4">
+                          <div className="min-w-0">
+                            <p className="font-bold">{worker.name}</p>
+                            <p className="mt-1 inline-flex items-center gap-1 text-sm text-[#57534e]"><MapPin className="size-3.5" aria-hidden="true" />{worker.location || 'Location not set'}</p>
+                          </div>
+                          <div className="shrink-0 text-right">
+                            <p className="inline-flex items-center gap-1 text-sm font-semibold"><ShieldCheck className="size-4 text-[#f59e0b]" aria-hidden="true" />{Number(worker.trust_score).toFixed(2)}</p>
+                            <p className="text-xs text-[#a8a29e]">{worker.vouch_count} vouches</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
+            </div>
+          </>
+        )}
+      </main>
+    </div>
+  );
+}
