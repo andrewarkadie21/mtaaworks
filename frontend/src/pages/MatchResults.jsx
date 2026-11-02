@@ -112,8 +112,4 @@ export default function MatchResults() {
       </main>
     </div>
   );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main
