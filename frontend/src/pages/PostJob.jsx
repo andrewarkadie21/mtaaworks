@@ -1,10 +1,17 @@
 import { useState } from 'react';
+import { ArrowLeft, Banknote, FileText, Languages, MapPin, Send, Sparkles } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import { api } from '../lib/api';
 
+const fieldClass =
+  'min-h-12 w-full rounded-xl border border-[#e7e2d9] bg-white px-4 text-base text-[#1c1917] placeholder:text-[#a8a29e] transition-colors focus:border-[#0f5132] focus:outline-2 focus:outline-[#0f5132]/20';
+
+function FieldError({ children }) {
+  return <p className="mt-1 text-sm text-[#b42318]">{children}</p>;
+}
+
 export default function PostJob() {
   const navigate = useNavigate();
-
   const [form, setForm] = useState({
     title: '',
     description: '',
@@ -15,12 +22,12 @@ export default function PostJob() {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
 
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+  function handleChange(event) {
+    setForm({ ...form, [event.target.name]: event.target.value });
   }
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  async function handleSubmit(event) {
+    event.preventDefault();
     setErrors({});
     setSubmitting(true);
 
@@ -43,111 +50,118 @@ export default function PostJob() {
     }
   }
 
-  const inputClass = 'mt-1 w-full border border-slate-300 rounded-md px-3 py-2';
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100 px-4 py-8">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-lg bg-white rounded-lg shadow-md p-8 space-y-4"
-      >
-        <h1 className="text-2xl font-semibold text-slate-800">Post a job</h1>
-        <p className="text-sm text-slate-500">
-          Describe what you need in your own words. English, Swahili or Sheng is fine.
-        </p>
-
-        {errors.general && (
-          <p className="text-red-600 text-sm">{errors.general[0]}</p>
-        )}
-
-        <div>
-          <label className="block text-sm font-medium text-slate-700">Title</label>
-          <input
-            type="text"
-            name="title"
-            value={form.title}
-            onChange={handleChange}
-            required
-            className={inputClass}
-          />
-          {errors.title && <p className="text-red-600 text-sm">{errors.title[0]}</p>}
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-slate-700">
-            What do you need done?
-          </label>
-          <textarea
-            name="description"
-            value={form.description}
-            onChange={handleChange}
-            required
-            rows={4}
-            className={inputClass}
-          />
-          {errors.description && (
-            <p className="text-red-600 text-sm">{errors.description[0]}</p>
-          )}
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-slate-700">
-            Language you wrote in
-          </label>
-          <select
-            name="language"
-            value={form.language}
-            onChange={handleChange}
-            className={inputClass}
-          >
-            <option value="en">English</option>
-            <option value="sw">Swahili</option>
-            <option value="sheng">Sheng / mixed</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-slate-700">
-            Location (optional)
-          </label>
-          <input
-            type="text"
-            name="location"
-            value={form.location}
-            onChange={handleChange}
-            className={inputClass}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-slate-700">
-            Budget in KES (optional)
-          </label>
-          <input
-            type="number"
-            name="budget"
-            min="0"
-            value={form.budget}
-            onChange={handleChange}
-            className={inputClass}
-          />
-          {errors.budget && <p className="text-red-600 text-sm">{errors.budget[0]}</p>}
-        </div>
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full bg-slate-800 text-white rounded-md py-2 font-medium disabled:opacity-50"
+    <div className="min-h-svh bg-[#faf7f2] px-4 py-5 text-[#1c1917] sm:px-6 sm:py-8">
+      <main className="mx-auto w-full max-w-2xl">
+        <Link
+          to="/dashboard"
+          className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-[#57534e] transition-colors hover:bg-[#e3efe8] hover:text-[#0f5132] focus-visible:outline-2 focus-visible:outline-[#0f5132]"
         >
-          {submitting ? 'Posting and matching...' : 'Post job'}
-        </button>
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          Back to dashboard
+        </Link>
 
-        <p className="text-sm text-slate-600 text-center">
-          <Link to="/dashboard" className="underline">
-            Back to dashboard
-          </Link>
-        </p>
-      </form>
+        <form
+          onSubmit={handleSubmit}
+          className="rounded-2xl border border-[#e7e2d9] bg-white p-5 shadow-[0_8px_30px_rgba(28,25,23,0.05)] sm:p-8"
+        >
+          <header className="flex items-start gap-3 border-b border-[#e7e2d9] pb-6">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#0f5132] text-white">
+              <Sparkles className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#0f5132]">Find local help</p>
+              <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Post a job</h1>
+              <p className="mt-2 text-sm leading-relaxed text-[#57534e]">
+                Describe what you need in your own words. English, Swahili or Sheng is fine.
+              </p>
+            </div>
+          </header>
+
+          {errors.general && (
+            <p role="alert" className="mt-5 rounded-xl border border-[#b42318]/30 bg-[#b42318]/10 px-4 py-3 text-sm text-[#b42318]">
+              {errors.general[0]}
+            </p>
+          )}
+
+          <div className="mt-6 flex flex-col gap-5">
+            <div>
+              <label htmlFor="title" className="flex items-center gap-2 text-sm font-semibold text-[#1c1917]">
+                <FileText className="size-4 text-[#0f5132]" aria-hidden="true" />
+                What do you need?
+              </label>
+              <input
+                id="title"
+                type="text"
+                name="title"
+                value={form.title}
+                onChange={handleChange}
+                required
+                placeholder="e.g. Fix a leaking kitchen tap"
+                className={`${fieldClass} mt-2`}
+              />
+              {errors.title && <FieldError>{errors.title[0]}</FieldError>}
+            </div>
+
+            <div>
+              <label htmlFor="description" className="text-sm font-semibold text-[#1c1917]">
+                Tell us more
+              </label>
+              <textarea
+                id="description"
+                name="description"
+                value={form.description}
+                onChange={handleChange}
+                required
+                rows={5}
+                placeholder="Add useful details so the right person can help you."
+                className={`${fieldClass} mt-2 resize-y py-3`}
+              />
+              {errors.description && <FieldError>{errors.description[0]}</FieldError>}
+            </div>
+
+            <div>
+              <label htmlFor="language" className="flex items-center gap-2 text-sm font-semibold text-[#1c1917]">
+                <Languages className="size-4 text-[#0f5132]" aria-hidden="true" />
+                Language you wrote in
+              </label>
+              <select id="language" name="language" value={form.language} onChange={handleChange} className={`${fieldClass} mt-2`}>
+                <option value="en">English</option>
+                <option value="sw">Swahili</option>
+                <option value="sheng">Sheng / mixed</option>
+              </select>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="location" className="flex items-center gap-2 text-sm font-semibold text-[#1c1917]">
+                  <MapPin className="size-4 text-[#0f5132]" aria-hidden="true" />
+                  Location <span className="font-normal text-[#a8a29e]">(optional)</span>
+                </label>
+                <input id="location" type="text" name="location" value={form.location} onChange={handleChange} placeholder="Estate or area" className={`${fieldClass} mt-2`} />
+              </div>
+
+              <div>
+                <label htmlFor="budget" className="flex items-center gap-2 text-sm font-semibold text-[#1c1917]">
+                  <Banknote className="size-4 text-[#0f5132]" aria-hidden="true" />
+                  Budget in KES <span className="font-normal text-[#a8a29e]">(optional)</span>
+                </label>
+                <input id="budget" type="number" name="budget" min="0" value={form.budget} onChange={handleChange} placeholder="e.g. 1500" className={`${fieldClass} mt-2`} />
+                {errors.budget && <FieldError>{errors.budget[0]}</FieldError>}
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0f5132] px-5 font-semibold text-white transition-colors hover:bg-[#0b3f27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f5132] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Send className="size-4" aria-hidden="true" />
+              {submitting ? 'Posting and matching...' : 'Post job'}
+            </button>
+          </div>
+        </form>
+      </main>
     </div>
   );
 }

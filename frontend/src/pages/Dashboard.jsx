@@ -1,109 +1,124 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Briefcase, CalendarCheck, Home, LogOut, Search, ShieldCheck, User, Wrench } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { api } from '../lib/api';
+import { Button, Logo } from '../components/ui';
 
-function JobList({ jobs, emptyText, showMatches }) {
-  if (jobs.length === 0) {
-    return <p className="text-slate-500 text-sm">{emptyText}</p>;
-  }
+function TrustBadge({ score }) {
   return (
-    <ul className="space-y-3">
-      {jobs.map((job) => (
-        <li key={job.id} className="border border-slate-200 rounded-md p-3">
-          <p className="font-medium text-slate-800">{job.title}</p>
-          <p className="text-sm text-slate-600">{job.description}</p>
-          <p className="text-xs text-slate-400 mt-1">
-            {job.location ? `${job.location} · ` : ''}
-            {job.budget ? `KES ${job.budget} · ` : ''}
-            {job.status}
-            {job.skill_category ? ` · ${job.skill_category}` : ''}
-          </p>
-          {showMatches && (
-            <Link
-              to={`/jobs/${job.id}/matches`}
-              className="text-sm text-slate-800 underline mt-2 inline-block"
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-sm font-semibold text-ink">
+      <ShieldCheck className="size-4 text-accent" aria-hidden="true" />
+      Trust score {score ?? 0}
+    </span>
+  );
+}
+
+function BottomNav({ isWorker }) {
+  const items = [
+    { label: 'Home', Icon: Home, active: true },
+    { label: isWorker ? 'Find work' : 'Find help', Icon: isWorker ? Briefcase : Search },
+    { label: 'Bookings', Icon: CalendarCheck },
+    { label: 'Profile', Icon: User },
+  ];
+
+  return (
+    <nav
+      aria-label="Main"
+      className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+    >
+      <ul className="mx-auto flex max-w-lg">
+        {items.map(({ label, Icon, active }) => (
+          <li key={label} className="flex-1">
+            <span
+              aria-current={active ? 'page' : undefined}
+              aria-disabled={active ? undefined : true}
+              className={`flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold ${
+                active ? 'text-brand' : 'text-muted/60'
+              }`}
             >
-              View matches
-            </Link>
-          )}
-        </li>
-      ))}
-    </ul>
+              <Icon className="size-6" aria-hidden="true" />
+              {label}
+              {!active && <span className="sr-only">(coming soon)</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
 export default function Dashboard() {
   const { user, logout } = useAuth();
-  const [jobs, setJobs] = useState([]);
-  const isClient = user?.role === 'client';
   const isWorker = user?.role === 'worker';
-
-  useEffect(() => {
-    if (isClient) {
-      api.myJobs().then(setJobs).catch(() => setJobs([]));
-    } else if (isWorker) {
-      api
-        .openJobs()
-        .then((page) => setJobs(page.data || []))
-        .catch(() => setJobs([]));
-    }
-  }, [isClient, isWorker]);
+  const firstName = user?.name?.split(' ')[0];
 
   return (
-    <div className="min-h-screen bg-slate-100 p-8">
-      <div className="max-w-2xl mx-auto bg-white rounded-lg shadow-md p-8 space-y-6">
-        <div className="flex justify-between items-start">
-          <div>
-            <h1 className="text-2xl font-semibold text-slate-800">
-              Welcome, {user?.name}
-            </h1>
-            <p className="text-slate-500 capitalize">{user?.role}</p>
-          </div>
-          <button onClick={logout} className="text-sm text-slate-600 underline">
+    <div className="min-h-svh bg-bg pb-24 md:pb-8">
+      <header className="sticky top-0 z-10 border-b border-line bg-bg/95 backdrop-blur">
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-5 py-3">
+          <Logo />
+          <Button variant="ghost" onClick={logout} className="px-3 text-sm">
+            <LogOut className="size-4" aria-hidden="true" />
             Log out
-          </button>
+          </Button>
         </div>
+      </header>
 
-        {isWorker && user?.worker_profile && (
-          <div className="border-t pt-4 space-y-2">
-            <p>
-              <span className="font-medium">Skill category:</span>{' '}
-              {user.worker_profile.skill_category}
-            </p>
-            <p>
-              <span className="font-medium">Trust score:</span>{' '}
-              {user.worker_profile.trust_score}
-            </p>
-          </div>
-        )}
+      <main className="mx-auto flex max-w-3xl flex-col gap-6 px-5 py-6">
+        <section aria-labelledby="greeting">
+          <p className="text-muted">Habari,</p>
+          <h1 id="greeting" className="text-3xl font-bold tracking-tight text-ink">
+            {firstName}
+          </h1>
+        </section>
 
-        {isClient && (
-          <div className="border-t pt-4 space-y-4">
-            <div className="flex justify-between items-center">
-              <h2 className="text-lg font-medium text-slate-800">Your jobs</h2>
-              <Link
-                to="/jobs/new"
-                className="bg-slate-800 text-white text-sm rounded-md px-4 py-2"
-              >
-                Post a job
-              </Link>
+        {isWorker && user?.worker_profile ? (
+          <section className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5">
+            <div className="flex items-center gap-4">
+              <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+                <Wrench className="size-7" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <h2 className="font-semibold text-ink">{user.name}</h2>
+                <p className="capitalize text-muted">{user.worker_profile.skill_category}</p>
+              </div>
             </div>
-            <JobList
-              jobs={jobs}
-              emptyText="You have not posted any jobs yet."
-              showMatches
-            />
-          </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <TrustBadge score={user.worker_profile.trust_score} />
+              <span className="text-sm text-muted">Get vouched by neighbours to raise your score.</span>
+            </div>
+          </section>
+        ) : (
+          <section className="flex flex-col gap-4 rounded-2xl bg-brand p-5 text-brand-fg">
+            <h2 className="text-xl font-bold text-balance">What do you need done today?</h2>
+            <p className="opacity-90 text-pretty">
+              Find plumbers, electricians, cleaners and more — vouched for by people in your mtaa.
+            </p>
+          </section>
         )}
 
-        {isWorker && (
-          <div className="border-t pt-4 space-y-4">
-            <h2 className="text-lg font-medium text-slate-800">Open jobs</h2>
-            <JobList jobs={jobs} emptyText="No open jobs right now." />
-          </div>
-        )}
-      </div>
+        <section aria-labelledby="next-steps" className="flex flex-col gap-3">
+          <h2 id="next-steps" className="font-semibold text-ink">
+            Next steps
+          </h2>
+          <ul className="flex flex-col gap-3">
+            {(isWorker
+              ? ['Add a photo and your area', 'Ask 3 clients to vouch for you', 'Set your availability']
+              : ['Add your estate or area', 'Browse workers near you', 'Book your first job']
+            ).map((step, i) => (
+              <li
+                key={step}
+                className="flex min-h-14 items-center gap-3 rounded-xl border border-line bg-surface px-4"
+              >
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-bold text-brand">
+                  {i + 1}
+                </span>
+                <span className="text-ink">{step}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+
+      <BottomNav isWorker={isWorker} />
     </div>
   );
 }

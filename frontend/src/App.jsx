@@ -3,16 +3,15 @@ import { useAuth } from './context/AuthContext'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
-import PostJob from './pages/PostJob'
-import MatchResults from './pages/MatchResults'
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth()
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-slate-500">Loading...</p>
+      <div className="min-h-svh flex items-center justify-center bg-bg" role="status">
+        <span className="size-8 animate-spin rounded-full border-4 border-brand-soft border-t-brand" aria-hidden="true" />
+        <span className="sr-only">Loading...</span>
       </div>
     )
   }
@@ -35,22 +34,6 @@ function App() {
         element={
           <ProtectedRoute>
             <Dashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/jobs/new"
-        element={
-          <ProtectedRoute>
-            <PostJob />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/jobs/:id/matches"
-        element={
-          <ProtectedRoute>
-            <MatchResults />
           </ProtectedRoute>
         }
       />
