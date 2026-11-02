@@ -45,4 +45,5 @@ export const api = {
     request('/jobs', { method: 'POST', body: JSON.stringify(payload) }),
   myJobs: () => request('/jobs/mine'),
   openJobs: () => request('/jobs'),
+  jobMatches: (id) => request(`/jobs/${id}/matches`),
 };

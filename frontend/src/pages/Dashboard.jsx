@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 
-function JobList({ jobs, emptyText }) {
+function JobList({ jobs, emptyText, showMatches }) {
   if (jobs.length === 0) {
     return <p className="text-slate-500 text-sm">{emptyText}</p>;
   }
@@ -19,6 +19,14 @@ function JobList({ jobs, emptyText }) {
             {job.status}
             {job.skill_category ? ` · ${job.skill_category}` : ''}
           </p>
+          {showMatches && (
+            <Link
+              to={`/jobs/${job.id}/matches`}
+              className="text-sm text-slate-800 underline mt-2 inline-block"
+            >
+              View matches
+            </Link>
+          )}
         </li>
       ))}
     </ul>
@@ -81,7 +89,11 @@ export default function Dashboard() {
                 Post a job
               </Link>
             </div>
-            <JobList jobs={jobs} emptyText="You have not posted any jobs yet." />
+            <JobList
+              jobs={jobs}
+              emptyText="You have not posted any jobs yet."
+              showMatches
+            />
           </div>
         )}
 

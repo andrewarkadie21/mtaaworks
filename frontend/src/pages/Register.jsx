@@ -2,6 +2,19 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
+const SKILL_CATEGORIES = [
+  'Plumbing',
+  'Electrical Work',
+  'Carpentry',
+  'Tailoring',
+  'Graphic Design',
+  'Hairdressing & Salon Services',
+  'House Cleaning',
+  'Moving & Errand Services',
+  'Painting',
+  'Phone/Laptop Repair',
+];
+
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -36,6 +49,8 @@ export default function Register() {
     }
   }
 
+  const inputClass = 'mt-1 w-full border border-slate-300 rounded-md px-3 py-2';
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-100 px-4">
       <form
@@ -56,7 +71,7 @@ export default function Register() {
             value={form.name}
             onChange={handleChange}
             required
-            className="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"
+            className={inputClass}
           />
           {errors.name && <p className="text-red-600 text-sm">{errors.name[0]}</p>}
         </div>
@@ -69,7 +84,7 @@ export default function Register() {
             value={form.email}
             onChange={handleChange}
             required
-            className="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"
+            className={inputClass}
           />
           {errors.email && <p className="text-red-600 text-sm">{errors.email[0]}</p>}
         </div>
@@ -83,7 +98,7 @@ export default function Register() {
             onChange={handleChange}
             required
             minLength={8}
-            className="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"
+            className={inputClass}
           />
           {errors.password && (
             <p className="text-red-600 text-sm">{errors.password[0]}</p>
@@ -96,7 +111,7 @@ export default function Register() {
             name="role"
             value={form.role}
             onChange={handleChange}
-            className="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"
+            className={inputClass}
           >
             <option value="client">Client looking to hire</option>
             <option value="worker">Worker looking for jobs</option>
@@ -108,15 +123,20 @@ export default function Register() {
             <label className="block text-sm font-medium text-slate-700">
               Skill category
             </label>
-            <input
-              type="text"
+            <select
               name="skill_category"
               value={form.skill_category}
               onChange={handleChange}
-              placeholder="e.g. plumbing, electrical, cleaning"
               required
-              className="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"
-            />
+              className={inputClass}
+            >
+              <option value="">Select a category</option>
+              {SKILL_CATEGORIES.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
             {errors.skill_category && (
               <p className="text-red-600 text-sm">{errors.skill_category[0]}</p>
             )}
@@ -131,7 +151,7 @@ export default function Register() {
             name="preferred_language"
             value={form.preferred_language}
             onChange={handleChange}
-            className="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"
+            className={inputClass}
           >
             <option value="en">English</option>
             <option value="sw">Swahili</option>

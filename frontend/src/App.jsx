@@ -4,6 +4,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
 import PostJob from './pages/PostJob'
+import MatchResults from './pages/MatchResults'
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth()
@@ -42,6 +43,14 @@ function App() {
         element={
           <ProtectedRoute>
             <PostJob />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/jobs/:id/matches"
+        element={
+          <ProtectedRoute>
+            <MatchResults />
           </ProtectedRoute>
         }
       />

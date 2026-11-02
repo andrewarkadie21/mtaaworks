@@ -33,8 +33,8 @@ export default function PostJob() {
     };
 
     try {
-      await api.createJob(payload);
-      navigate('/dashboard');
+      const job = await api.createJob(payload);
+      navigate(`/jobs/${job.id}/matches`);
     } catch (err) {
       const hasFieldErrors = err.errors && Object.keys(err.errors).length > 0;
       setErrors(hasFieldErrors ? err.errors : { general: [err.message] });
@@ -43,8 +43,7 @@ export default function PostJob() {
     }
   }
 
-  const inputClass =
-    'mt-1 w-full border border-slate-300 rounded-md px-3 py-2';
+  const inputClass = 'mt-1 w-full border border-slate-300 rounded-md px-3 py-2';
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-100 px-4 py-8">
@@ -140,7 +139,7 @@ export default function PostJob() {
           disabled={submitting}
           className="w-full bg-slate-800 text-white rounded-md py-2 font-medium disabled:opacity-50"
         >
-          {submitting ? 'Posting...' : 'Post job'}
+          {submitting ? 'Posting and matching...' : 'Post job'}
         </button>
 
         <p className="text-sm text-slate-600 text-center">

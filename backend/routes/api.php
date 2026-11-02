@@ -13,6 +13,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/jobs', [JobPostingController::class, 'index']);
     Route::get('/jobs/mine', [JobPostingController::class, 'mine']);
+    Route::get('/jobs/{job}/matches', [JobPostingController::class, 'matches']);
     Route::get('/jobs/{job}', [JobPostingController::class, 'show']);
     Route::post('/jobs', [JobPostingController::class, 'store']);
 });

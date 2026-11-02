@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -18,6 +19,12 @@ class JobPostingTest extends TestCase
         'location' => 'Kayole',
         'budget' => 1500,
     ];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Http::fake(['*' => Http::response(['matches' => []], 200)]);
+    }
 
     public function test_a_client_can_post_a_job(): void
     {
