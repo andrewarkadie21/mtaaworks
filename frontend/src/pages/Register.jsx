@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { Search, Wrench } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { Alert, AuthLayout, Button, Field } from '../components/ui';
@@ -18,12 +18,14 @@ const LANGUAGES = [
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const initialRole = searchParams.get('role') === 'worker' ? 'worker' : 'client';
 
   const [form, setForm] = useState({
     name: '',
     email: '',
     password: '',
-    role: 'client',
+    role: initialRole,
     skill_category: '',
     preferred_language: 'en',
   });

@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\JobPostingController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\WorkerController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -11,9 +14,23 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
 
+    Route::patch('/profile', [ProfileController::class, 'update']);
+    Route::put('/profile/password', [ProfileController::class, 'password']);
+
+    Route::get('/workers/top', [WorkerController::class, 'top']);
+
     Route::get('/jobs', [JobPostingController::class, 'index']);
     Route::get('/jobs/mine', [JobPostingController::class, 'mine']);
     Route::get('/jobs/{job}/matches', [JobPostingController::class, 'matches']);
+    Route::post('/jobs/{job}/bookings', [BookingController::class, 'store']);
     Route::get('/jobs/{job}', [JobPostingController::class, 'show']);
     Route::post('/jobs', [JobPostingController::class, 'store']);
+
+    Route::get('/bookings', [BookingController::class, 'index']);
+    Route::post('/bookings/{booking}/accept', [BookingController::class, 'accept']);
+    Route::post('/bookings/{booking}/decline', [BookingController::class, 'decline']);
+    Route::post('/bookings/{booking}/cancel', [BookingController::class, 'cancel']);
+    Route::post('/bookings/{booking}/complete', [BookingController::class, 'complete']);
+    Route::post('/bookings/{booking}/review', [BookingController::class, 'review']);
+    Route::post('/bookings/{booking}/vouch', [BookingController::class, 'vouch']);
 });

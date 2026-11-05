@@ -41,9 +41,28 @@ export const api = {
     request('/login', { method: 'POST', body: JSON.stringify(payload) }),
   logout: () => request('/logout', { method: 'POST' }),
   me: () => request('/me'),
+  updateProfile: (payload) =>
+    request('/profile', { method: 'PATCH', body: JSON.stringify(payload) }),
+  changePassword: (payload) =>
+    request('/profile/password', { method: 'PUT', body: JSON.stringify(payload) }),
+  topWorkers: () => request('/workers/top'),
   createJob: (payload) =>
     request('/jobs', { method: 'POST', body: JSON.stringify(payload) }),
   myJobs: () => request('/jobs/mine'),
   openJobs: () => request('/jobs'),
   jobMatches: (id) => request(`/jobs/${id}/matches`),
+  bookings: () => request('/bookings'),
+  requestWorker: (jobId, workerId) =>
+    request(`/jobs/${jobId}/bookings`, {
+      method: 'POST',
+      body: JSON.stringify({ worker_id: workerId }),
+    }),
+  acceptBooking: (id) => request(`/bookings/${id}/accept`, { method: 'POST' }),
+  declineBooking: (id) => request(`/bookings/${id}/decline`, { method: 'POST' }),
+  cancelBooking: (id) => request(`/bookings/${id}/cancel`, { method: 'POST' }),
+  completeBooking: (id) => request(`/bookings/${id}/complete`, { method: 'POST' }),
+  reviewBooking: (id, payload) =>
+    request(`/bookings/${id}/review`, { method: 'POST', body: JSON.stringify(payload) }),
+  vouchBooking: (id, payload) =>
+    request(`/bookings/${id}/vouch`, { method: 'POST', body: JSON.stringify(payload) }),
 };

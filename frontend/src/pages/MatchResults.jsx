@@ -10,6 +10,9 @@ export default function MatchResults() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [active, setActive] = useState(null);
+  const [requesting, setRequesting] = useState(null);
+  const [requestError, setRequestError] = useState('');
 
   useEffect(() => {
     setLoading(true);
@@ -19,7 +22,30 @@ export default function MatchResults() {
       .then(setData)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
+
+    api
+      .bookings()
+      .then((list) =>
+        setActive(
+          list.find(
+            (b) => b.job.id === Number(id) && ['pending', 'confirmed'].includes(b.status)
+          ) || null
+        )
+      )
+      .catch(() => {});
   }, [id]);
+
+  async function requestWorker(worker) {
+    setRequesting(worker.worker_id);
+    setRequestError('');
+    try {
+      setActive(await api.requestWorker(id, worker.worker_id));
+    } catch (err) {
+      setRequestError(err.message);
+    } finally {
+      setRequesting(null);
+    }
+  }
 
   return (
     <div className="min-h-svh bg-[#faf7f2] px-4 py-5 text-[#1c1917] sm:px-6 sm:py-8">
@@ -75,6 +101,19 @@ export default function MatchResults() {
 
             {data.message && <p className="rounded-xl bg-[#fef3c7] px-4 py-3 text-sm text-[#57534e]">{data.message}</p>}
 
+            {active && (
+              <p role="status" className="rounded-xl bg-[#e3efe8] px-4 py-3 text-sm text-[#0f5132]">
+                Request sent to <strong>{active.worker.name}</strong> ({active.status}). Track it under{' '}
+                <Link to="/dashboard/bookings" className="font-semibold underline">Bookings</Link>.
+              </p>
+            )}
+
+            {requestError && (
+              <p role="alert" className="rounded-xl border border-[#b42318]/30 bg-[#b42318]/10 px-4 py-3 text-sm text-[#b42318]">
+                {requestError}
+              </p>
+            )}
+
             <div className="flex flex-col gap-4">
               {data.matches.map((match, index) => (
                 <section key={match.category} className="rounded-2xl border border-[#e7e2d9] bg-white p-5 shadow-[0_8px_30px_rgba(28,25,23,0.05)] sm:p-6" aria-labelledby={`match-${index}`}>
@@ -83,7 +122,6 @@ export default function MatchResults() {
                       <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0f5132]">{RANK_LABELS[index] || 'Match'}</p>
                       <h2 id={`match-${index}`} className="mt-1 text-lg font-bold capitalize">{match.category}</h2>
                     </div>
-                    
                   </div>
 
                   {match.workers.length === 0 ? (
@@ -91,15 +129,28 @@ export default function MatchResults() {
                   ) : (
                     <ul className="mt-4 flex flex-col gap-3">
                       {match.workers.map((worker) => (
-                        <li key={worker.worker_profile_id} className="flex items-center justify-between gap-3 rounded-xl border border-[#e7e2d9] p-4">
-                          <div className="min-w-0">
-                            <p className="font-bold">{worker.name}</p>
-                            <p className="mt-1 inline-flex items-center gap-1 text-sm text-[#57534e]"><MapPin className="size-3.5" aria-hidden="true" />{worker.location || 'Location not set'}</p>
+                        <li key={worker.worker_profile_id} className="flex flex-col gap-3 rounded-xl border border-[#e7e2d9] p-4">
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="font-bold">{worker.name}</p>
+                              <p className="mt-1 inline-flex items-center gap-1 text-sm text-[#57534e]"><MapPin className="size-3.5" aria-hidden="true" />{worker.location || 'Location not set'}</p>
+                            </div>
+                            <div className="shrink-0 text-right">
+                              <p className="inline-flex items-center gap-1 text-sm font-semibold"><ShieldCheck className="size-4 text-[#f59e0b]" aria-hidden="true" />{Number(worker.trust_score).toFixed(2)}</p>
+                              <p className="text-xs text-[#a8a29e]">{worker.vouch_count} vouches</p>
+                            </div>
                           </div>
-                          <div className="shrink-0 text-right">
-                            <p className="inline-flex items-center gap-1 text-sm font-semibold"><ShieldCheck className="size-4 text-[#f59e0b]" aria-hidden="true" />{Number(worker.trust_score).toFixed(2)}</p>
-                            <p className="text-xs text-[#a8a29e]">{worker.vouch_count} vouches</p>
-                          </div>
+                          {worker.bio && <p className="text-sm leading-relaxed text-[#57534e]">{worker.bio}</p>}
+                          {!active && (
+                            <button
+                              type="button"
+                              disabled={requesting !== null}
+                              onClick={() => requestWorker(worker)}
+                              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#0f5132] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#0b3f27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f5132] disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                              {requesting === worker.worker_id ? 'Sending...' : `Request ${worker.name?.split(' ')[0]}`}
+                            </button>
+                          )}
                         </li>
                       ))}
                     </ul>

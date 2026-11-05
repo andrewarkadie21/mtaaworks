@@ -87,6 +87,7 @@ class JobPostingController extends Controller
                 ->get()
                 ->map(fn ($profile) => [
                     'worker_profile_id' => $profile->id,
+                    'worker_id' => $profile->user_id,
                     'name' => $profile->user?->name,
                     'trust_score' => $profile->trust_score,
                     'vouch_count' => $profile->vouch_count,
