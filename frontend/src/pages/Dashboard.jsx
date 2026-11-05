@@ -49,7 +49,6 @@ function ClientHome({ firstName }) {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    api.me().then(updateUser).catch(() => {});
     Promise.all([api.topWorkers(), api.myJobs(), api.bookings()])
       .then(([topWorkers, myJobs, myBookings]) => {
         setWorkers(topWorkers);
@@ -214,6 +213,8 @@ function WorkerHome({ user, firstName }) {
 
   useEffect(() => {
     const skill = (profile?.skill_category || '').toLowerCase();
+
+    api.me().then(updateUser).catch(() => {});
 
     Promise.all([api.openJobs(), api.bookings()])
       .then(([openJobs, myBookings]) => {
