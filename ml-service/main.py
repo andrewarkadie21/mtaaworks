@@ -2,6 +2,7 @@
 MtaaWorks ML service.
 
 POST /match  {"text": "..."}  ->  ranked skill categories for a job request.
+POST /trust-score  {workers, vouches, pretrust}  ->  trust score for each worker.
 
 Method: a hybrid of two scorers, mixed with a weight chosen on the training
 split of the dataset (see evaluate_baselines.py):
@@ -20,6 +21,8 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from sentence_transformers import SentenceTransformer
 from sklearn.feature_extraction.text import TfidfVectorizer
+
+from trust_api import router as trust_router
 
 MODEL_ID = "intfloat/multilingual-e5-small"
 PREFIX = "query: "
@@ -76,6 +79,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="MtaaWorks ML service", lifespan=lifespan)
+app.include_router(trust_router)
 
 
 class MatchRequest(BaseModel):
@@ -119,9 +123,3 @@ def match(req: MatchRequest):
     ]
     results.sort(key=lambda item: -item["score"])
     return {"model": MODEL_ID, "weight": EMBEDDING_WEIGHT, "matches": results}
-
-
-@app.get("/trust-score")
-def trust_score(worker_id: int = 0):
-    # Stub: the real trust engine is built in a later sprint.
-    return {"worker_id": worker_id, "trust_score": 0.65, "confidence": "medium"}
