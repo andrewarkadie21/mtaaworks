@@ -4,7 +4,10 @@ use App\Http\Controllers\AdminAnalyticsController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\JobPostingController;
+use App\Http\Controllers\PasswordController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VouchController;
 use App\Http\Controllers\WorkerController;
@@ -12,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/auth/google', [GoogleAuthController::class, 'handle']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
@@ -19,6 +23,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::patch('/profile', [ProfileController::class, 'update']);
     Route::put('/profile/password', [ProfileController::class, 'password']);
+    Route::post('/profile/password/set', [PasswordController::class, 'set']);
+
+    Route::get('/notifications', [NotificationController::class, 'index']);
+    Route::post('/notifications/read-all', [NotificationController::class, 'readAll']);
+    Route::post('/notifications/{notification}/read', [NotificationController::class, 'read']);
 
     Route::get('/workers/top', [WorkerController::class, 'top']);
     Route::get('/workers', [WorkerController::class, 'index']);

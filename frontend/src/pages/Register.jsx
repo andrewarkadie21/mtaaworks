@@ -3,6 +3,7 @@ import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { Search, Wrench } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { Alert, AuthLayout, Button, Field } from '../components/ui';
+import GoogleSignIn, { OrDivider } from '../components/GoogleSignIn';
 
 const ROLES = [
   { value: 'client', title: 'I need help', description: 'Hire a trusted local worker', Icon: Search },
@@ -156,6 +157,9 @@ export default function Register() {
         <Button type="submit" disabled={submitting} className="mt-2 w-full">
           {submitting ? 'Creating account...' : 'Create account'}
         </Button>
+
+        <OrDivider />
+        <GoogleSignIn defaultRole={form.role} />
 
         <p className="text-center text-muted">
           {'Already have an account? '}

@@ -39,6 +39,13 @@ export function AuthProvider({ children }) {
     return data;
   }
 
+  // Called with the object returned by POST /auth/google when it contains a token.
+  function finishGoogleLogin(data) {
+    localStorage.setItem('mtaaworks_token', data.token);
+    setUser(data.user);
+    return data;
+  }
+
   async function logout() {
     try {
       await api.logout();
@@ -54,7 +61,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, register, login, logout, updateUser }}>
+    <AuthContext.Provider value={{ user, loading, register, login, finishGoogleLogin, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

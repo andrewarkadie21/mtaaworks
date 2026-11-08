@@ -8,6 +8,7 @@ use App\Models\Review;
 use App\Models\User;
 use App\Models\Vouch;
 use App\Models\WorkerProfile;
+use App\Services\NotificationService;
 use App\Services\TrustScoreService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -104,6 +105,8 @@ class AdminController extends Controller
             $user->suspended_at = null;
             $user->suspension_reason = null;
             $user->save();
+
+            NotificationService::send($user->id, 'reinstated', 'Your account has been reinstated. Welcome back.', '/dashboard');
         }
 
         // A suspended person's vouches stop counting (and count again if they are reinstated).
@@ -125,6 +128,15 @@ class AdminController extends Controller
 
         // Pre-trusted people anchor everyone's scores, so refresh them.
         $trust->refreshAll();
+
+        if ($user->is_community_figure) {
+            NotificationService::send(
+                $user->id,
+                'verified',
+                'You are now a verified community figure. Your vouches carry extra weight.',
+                '/dashboard/profile'
+            );
+        }
 
         return response()->json([
             'id' => $user->id,

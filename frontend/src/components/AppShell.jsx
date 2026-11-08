@@ -21,11 +21,17 @@ function Sidebar({ menu, footer, onLogout }) {
       <nav aria-label="Main" className="flex-1 overflow-y-auto px-3">
         <p className="px-3 pb-2 text-xs font-bold uppercase tracking-[0.14em] text-muted">Menu</p>
         <ul className="flex flex-col gap-1">
-          {menu.map(({ to, label, Icon, end }) => (
+          {menu.map(({ to, label, Icon, end, badge }) => (
             <li key={to}>
               <NavLink to={to} end={end} className={itemClass}>
                 <Icon className="size-5" aria-hidden="true" />
                 {label}
+                {badge > 0 && (
+                  <span className="ml-auto rounded-full bg-accent px-2 py-0.5 text-xs font-bold leading-4 text-ink">
+                    <span className="sr-only">{badge} unread, </span>
+                    {badge > 9 ? '9+' : badge}
+                  </span>
+                )}
               </NavLink>
             </li>
           ))}

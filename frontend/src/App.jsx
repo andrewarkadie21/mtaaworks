@@ -11,6 +11,7 @@ import Profile from './pages/Profile'
 import Bookings from './pages/Bookings'
 import Workers from './pages/Workers'
 import UserHelp from './pages/UserHelp'
+import Notifications from './pages/Notifications'
 import WorkerProfile from './pages/WorkerProfile'
 import PostJob from './pages/PostJob'
 import MatchResults from './pages/MatchResults'
@@ -71,6 +72,7 @@ function App() {
         <Route path="workers/:id" element={<WorkerProfile />} />
         <Route path="profile" element={<Profile />} />
         <Route path="help" element={<UserHelp />} />
+        <Route path="notifications" element={<Notifications />} />
       </Route>
 
       <Route

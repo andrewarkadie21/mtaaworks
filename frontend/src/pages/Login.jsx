@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Alert, AuthLayout, Button, Field } from '../components/ui';
+import GoogleSignIn, { OrDivider } from '../components/GoogleSignIn';
 
 export default function Login() {
   const { login } = useAuth();
@@ -61,6 +62,9 @@ export default function Login() {
         <Button type="submit" disabled={submitting} className="mt-2 w-full">
           {submitting ? 'Logging in...' : 'Log in'}
         </Button>
+
+        <OrDivider />
+        <GoogleSignIn />
 
         <p className="text-center text-muted">
           {"Don't have an account? "}

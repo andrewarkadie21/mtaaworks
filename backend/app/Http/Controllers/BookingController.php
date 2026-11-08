@@ -7,6 +7,7 @@ use App\Models\JobPosting;
 use App\Models\Review;
 use App\Models\User;
 use App\Models\Vouch;
+use App\Services\NotificationService;
 use App\Services\TrustScoreService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -57,6 +58,13 @@ class BookingController extends Controller
             'status' => 'pending',
         ]);
 
+        NotificationService::send(
+            $worker->id,
+            'request',
+            "{$request->user()->name} wants you for \"{$job->title}\".",
+            '/dashboard/bookings'
+        );
+
         return $this->respond($request, $booking, 201);
     }
 
@@ -74,6 +82,13 @@ class BookingController extends Controller
             $job->save();
         });
 
+        NotificationService::send(
+            $booking->job->client_id,
+            'accepted',
+            "{$request->user()->name} accepted \"{$booking->job->title}\".",
+            '/dashboard/bookings'
+        );
+
         return $this->respond($request, $booking);
     }
 
@@ -84,6 +99,13 @@ class BookingController extends Controller
 
         $booking->status = 'cancelled';
         $booking->save();
+
+        NotificationService::send(
+            $booking->job->client_id,
+            'declined',
+            "{$request->user()->name} could not take \"{$booking->job->title}\". You can ask someone else.",
+            "/jobs/{$booking->job_posting_id}/matches"
+        );
 
         return $this->respond($request, $booking);
     }
@@ -104,6 +126,13 @@ class BookingController extends Controller
             }
         });
 
+        NotificationService::send(
+            $booking->worker_id,
+            'cancelled',
+            "{$request->user()->name} cancelled \"{$booking->job->title}\".",
+            '/dashboard/bookings'
+        );
+
         return $this->respond($request, $booking);
     }
 
@@ -121,6 +150,13 @@ class BookingController extends Controller
             $job->status = 'completed';
             $job->save();
         });
+
+        NotificationService::send(
+            $booking->job->client_id,
+            'completed',
+            "{$request->user()->name} marked \"{$booking->job->title}\" as done. Please rate and vouch.",
+            '/dashboard/bookings'
+        );
 
         return $this->respond($request, $booking);
     }
@@ -145,6 +181,14 @@ class BookingController extends Controller
         ]);
 
         app(TrustScoreService::class)->recompute($booking->worker_id);
+
+        NotificationService::send(
+            $booking->worker_id,
+            'rated',
+            "{$request->user()->name} rated you {$data['rating']} " . ((int) $data['rating'] === 1 ? 'star' : 'stars') . " for \"{$booking->job->title}\"."
+                . NotificationService::trustSentence($booking->worker_id),
+            "/dashboard/workers/{$booking->worker_id}"
+        );
 
         return $this->respond($request, $booking, 201);
     }
@@ -172,6 +216,13 @@ class BookingController extends Controller
 
             app(TrustScoreService::class)->recompute($booking->worker_id);
         });
+
+        NotificationService::send(
+            $booking->worker_id,
+            'vouch',
+            "{$request->user()->name} vouched for you." . NotificationService::trustSentence($booking->worker_id),
+            "/dashboard/workers/{$booking->worker_id}"
+        );
 
         return $this->respond($request, $booking, 201);
     }

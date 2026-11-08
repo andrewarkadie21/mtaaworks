@@ -47,12 +47,16 @@ export const api = {
     request('/register', { method: 'POST', body: JSON.stringify(payload) }),
   login: (payload) =>
     request('/login', { method: 'POST', body: JSON.stringify(payload) }),
+  googleAuth: (payload) =>
+    request('/auth/google', { method: 'POST', body: JSON.stringify(payload) }),
   logout: () => request('/logout', { method: 'POST' }),
   me: () => request('/me'),
   updateProfile: (payload) =>
     request('/profile', { method: 'PATCH', body: JSON.stringify(payload) }),
   changePassword: (payload) =>
     request('/profile/password', { method: 'PUT', body: JSON.stringify(payload) }),
+  setPassword: (payload) =>
+    request('/profile/password/set', { method: 'POST', body: JSON.stringify(payload) }),
   topWorkers: () => request('/workers/top'),
   workers: (params) => request(`/workers${query(params)}`),
   worker: (id) => request(`/workers/${id}`),
@@ -87,6 +91,9 @@ export const api = {
       body: JSON.stringify({ is_community_figure: flag }),
     }),
   adminVouches: () => request('/admin/vouches'),
+  notifications: (params) => request(`/notifications${query(params)}`),
+  markNotificationRead: (id) => request(`/notifications/${id}/read`, { method: 'POST' }),
+  markAllNotificationsRead: () => request('/notifications/read-all', { method: 'POST' }),
   adminAnalytics: (period = 'week') => request(`/admin/analytics${query({ period })}`),
   adminInsights: () => request('/admin/insights'),
 };

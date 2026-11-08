@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\User;
 use App\Models\Vouch;
+use App\Services\NotificationService;
 use App\Services\TrustScoreService;
 use Illuminate\Http\Request;
 
@@ -33,6 +34,13 @@ class VouchController extends Controller
         $trust->recompute($user->id);
 
         $profile = $user->workerProfile()->first();
+
+        NotificationService::send(
+            $user->id,
+            'vouch',
+            "{$actor->name} vouched for you." . NotificationService::trustSentence($user->id),
+            "/dashboard/workers/{$user->id}"
+        );
 
         return response()->json([
             'worker_id' => $user->id,

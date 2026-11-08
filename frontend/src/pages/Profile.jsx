@@ -122,6 +122,8 @@ function DetailsForm() {
 }
 
 function PasswordForm() {
+  const { user, updateUser } = useAuth();
+  const needsSetup = user && !user.has_password;
   const empty = { current_password: '', password: '', password_confirmation: '' };
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState({});
@@ -140,9 +142,14 @@ function PasswordForm() {
     setSaving(true);
 
     try {
-      await api.changePassword(form);
+      if (needsSetup) {
+        const updated = await api.setPassword({ password: form.password, password_confirmation: form.password_confirmation });
+        updateUser(updated);
+      } else {
+        await api.changePassword(form);
+      }
       setForm(empty);
-      setSaved(true);
+      setSaved(needsSetup ? 'set' : true);
     } catch (err) {
       setErrors(err.errors && Object.keys(err.errors).length > 0 ? err.errors : { general: [err.message] });
     } finally {
@@ -152,17 +159,26 @@ function PasswordForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-5 sm:p-6">
-      <h2 className="text-lg font-bold text-ink">Change password</h2>
+      <div>
+        <h2 className="text-lg font-bold text-ink">{needsSetup ? 'Set a password' : 'Change password'}</h2>
+        {needsSetup && (
+          <p className="mt-1 text-sm text-muted">
+            You signed up with Google. Add a password if you also want to log in with your email.
+          </p>
+        )}
+      </div>
 
       {errors.general && <Alert>{errors.general[0]}</Alert>}
-      {saved && <Success>Password updated. Other devices have been signed out.</Success>}
+      {saved && <Success>{saved === 'set' ? 'Password set. You can now log in with your email too.' : 'Password updated. Other devices have been signed out.'}</Success>}
 
-      <Field label="Current password" type="password" name="current_password" autoComplete="current-password" value={form.current_password} onChange={handleChange} required error={errors.current_password?.[0]} />
+      {!needsSetup && (
+        <Field label="Current password" type="password" name="current_password" autoComplete="current-password" value={form.current_password} onChange={handleChange} required error={errors.current_password?.[0]} />
+      )}
       <Field label="New password" type="password" name="password" autoComplete="new-password" minLength={8} value={form.password} onChange={handleChange} required placeholder="At least 8 characters" error={errors.password?.[0]} />
       <Field label="Confirm new password" type="password" name="password_confirmation" autoComplete="new-password" minLength={8} value={form.password_confirmation} onChange={handleChange} required />
 
       <Button type="submit" variant="brand" disabled={saving} className="w-full">
-        {saving ? 'Updating...' : 'Update password'}
+        {saving ? 'Saving...' : needsSetup ? 'Set password' : 'Update password'}
       </Button>
     </form>
   );
