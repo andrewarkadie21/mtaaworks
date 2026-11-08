@@ -85,4 +85,6 @@ export const api = {
       body: JSON.stringify({ is_community_figure: flag }),
     }),
   adminVouches: () => request('/admin/vouches'),
+  adminAnalytics: (period = 'week') => request(`/admin/analytics${query({ period })}`),
+  adminInsights: () => request('/admin/insights'),
 };

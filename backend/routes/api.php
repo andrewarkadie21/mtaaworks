@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminAnalyticsController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
@@ -23,6 +24,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/workers/{user}/vouch', [VouchController::class, 'store']);
 
     Route::get('/admin/stats', [AdminController::class, 'stats']);
+    Route::get('/admin/analytics', [AdminAnalyticsController::class, 'dashboard']);
+    Route::get('/admin/insights', [AdminAnalyticsController::class, 'insights']);
     Route::get('/admin/users', [AdminController::class, 'users']);
     Route::patch('/admin/users/{user}/suspend', [AdminController::class, 'suspend']);
     Route::patch('/admin/users/{user}/community-figure', [AdminController::class, 'communityFigure']);

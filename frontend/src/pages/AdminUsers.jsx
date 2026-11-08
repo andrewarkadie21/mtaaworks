@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
@@ -146,9 +147,24 @@ function UserCard({ user, selfId, onChange }) {
 
 export default function AdminUsers() {
   const { user: me } = useAuth();
-  const [filters, setFilters] = useState({ search: '', role: '', status: '' });
-  const [applied, setApplied] = useState(filters);
+  const [searchParams] = useSearchParams();
+  const fromUrl = {
+    search: searchParams.get('search') || '',
+    role: searchParams.get('role') || '',
+    status: searchParams.get('status') || '',
+  };
+  const urlKey = `${fromUrl.search}|${fromUrl.role}|${fromUrl.status}`;
+  const [filters, setFilters] = useState(fromUrl);
+  const [applied, setApplied] = useState(fromUrl);
   const [page, setPage] = useState(1);
+
+  // The top bar search and links from other pages arrive as URL parameters.
+  useEffect(() => {
+    setFilters(fromUrl);
+    setApplied(fromUrl);
+    setPage(1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [urlKey]);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');

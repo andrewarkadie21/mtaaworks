@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import DashboardLayout from './components/DashboardLayout'
+import AdminLayout from './components/AdminLayout'
 import LandingPage from './pages/LandingPage'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -13,6 +14,8 @@ import MatchResults from './pages/MatchResults'
 import AdminOverview from './pages/AdminOverview'
 import AdminUsers from './pages/AdminUsers'
 import AdminActivity from './pages/AdminActivity'
+import AdminAnalytics from './pages/AdminAnalytics'
+import AdminHelp from './pages/AdminHelp'
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth()
@@ -69,14 +72,17 @@ function App() {
         element={
           <ProtectedRoute>
             <AdminRoute>
-              <DashboardLayout />
+              <AdminLayout />
             </AdminRoute>
           </ProtectedRoute>
         }
       >
         <Route index element={<AdminOverview />} />
+        <Route path="analytics" element={<AdminAnalytics />} />
         <Route path="users" element={<AdminUsers />} />
         <Route path="activity" element={<AdminActivity />} />
+        <Route path="settings" element={<Profile />} />
+        <Route path="help" element={<AdminHelp />} />
       </Route>
 
       <Route
