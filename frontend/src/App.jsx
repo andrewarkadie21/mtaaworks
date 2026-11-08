@@ -9,6 +9,9 @@ import Dashboard from './pages/Dashboard'
 import Jobs from './pages/Jobs'
 import Profile from './pages/Profile'
 import Bookings from './pages/Bookings'
+import Workers from './pages/Workers'
+import UserHelp from './pages/UserHelp'
+import WorkerProfile from './pages/WorkerProfile'
 import PostJob from './pages/PostJob'
 import MatchResults from './pages/MatchResults'
 import AdminOverview from './pages/AdminOverview'
@@ -64,7 +67,10 @@ function App() {
         <Route index element={<Dashboard />} />
         <Route path="jobs" element={<Jobs />} />
         <Route path="bookings" element={<Bookings />} />
+        <Route path="workers" element={<Workers />} />
+        <Route path="workers/:id" element={<WorkerProfile />} />
         <Route path="profile" element={<Profile />} />
+        <Route path="help" element={<UserHelp />} />
       </Route>
 
       <Route

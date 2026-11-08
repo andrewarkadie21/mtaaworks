@@ -21,6 +21,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/profile/password', [ProfileController::class, 'password']);
 
     Route::get('/workers/top', [WorkerController::class, 'top']);
+    Route::get('/workers', [WorkerController::class, 'index']);
+    Route::get('/workers/{user}', [WorkerController::class, 'show']);
     Route::post('/workers/{user}/vouch', [VouchController::class, 'store']);
 
     Route::get('/admin/stats', [AdminController::class, 'stats']);

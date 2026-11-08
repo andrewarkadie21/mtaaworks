@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { ArrowRight, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Briefcase, CalendarCheck, Clock, MapPin, ShieldCheck, Star, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 import BookingCard from '../components/BookingCard';
@@ -22,6 +22,24 @@ function Greeting({ name }) {
         {name}
       </h1>
     </section>
+  );
+}
+
+function StatRow({ items }) {
+  return (
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {items.map(({ label, value, Icon }) => (
+        <div key={label} className="rounded-2xl border border-line bg-surface p-4">
+          <div className="flex items-start justify-between gap-2">
+            <p className="text-sm font-semibold text-muted">{label}</p>
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
+              <Icon className="size-4" aria-hidden="true" />
+            </span>
+          </div>
+          <p className="mt-2 text-2xl font-bold tabular-nums text-ink">{value}</p>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -65,6 +83,15 @@ function ClientHome({ firstName }) {
   return (
     <div className="flex flex-col gap-8">
       <Greeting name={firstName} />
+
+      <StatRow
+        items={[
+          { label: 'Open jobs', value: loading ? '-' : jobs.filter((j) => j.status === 'open').length, Icon: Briefcase },
+          { label: 'Waiting on workers', value: loading ? '-' : pending.length, Icon: Clock },
+          { label: 'Waiting for your rating', value: loading ? '-' : toRate.length, Icon: Star },
+          { label: 'Jobs completed', value: loading ? '-' : bookings.filter((b) => b.status === 'completed').length, Icon: CalendarCheck },
+        ]}
+      />
 
       <section className="flex flex-col gap-4 rounded-2xl bg-brand p-5 text-brand-fg sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -127,9 +154,14 @@ function ClientHome({ firstName }) {
       </section>
 
       <section aria-labelledby="top-workers" className="flex flex-col gap-3">
-        <h2 id="top-workers" className="font-semibold text-ink">
-          Top vouched workers
-        </h2>
+        <div className="flex items-center justify-between">
+          <h2 id="top-workers" className="font-semibold text-ink">
+            Top vouched workers
+          </h2>
+          <Link to="/dashboard/workers" className="text-sm font-semibold text-brand hover:underline">
+            Browse all
+          </Link>
+        </div>
         {loading ? (
           <Empty>Loading...</Empty>
         ) : workers.length === 0 ? (
@@ -137,7 +169,11 @@ function ClientHome({ firstName }) {
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
             {workers.map((worker) => (
-              <li key={worker.worker_profile_id} className="rounded-2xl border border-line bg-surface p-4">
+              <li key={worker.worker_profile_id}>
+                <Link
+                  to={`/dashboard/workers/${worker.worker_id}`}
+                  className="block rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-brand hover:bg-brand-soft/40"
+                >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="truncate font-bold text-ink">{worker.name}</p>
@@ -157,6 +193,7 @@ function ClientHome({ firstName }) {
                     {worker.location}
                   </p>
                 )}
+                </Link>
               </li>
             ))}
           </ul>
@@ -251,6 +288,15 @@ function WorkerHome({ user, firstName }) {
   return (
     <div className="flex flex-col gap-8">
       <Greeting name={firstName} />
+
+      <StatRow
+        items={[
+          { label: 'Trust score', value: Number(profile?.trust_score ?? 0).toFixed(2), Icon: ShieldCheck },
+          { label: 'Vouches', value: profile?.vouch_count ?? 0, Icon: Users },
+          { label: 'New requests', value: loading ? '-' : pending.length, Icon: Clock },
+          { label: 'Jobs completed', value: loading ? '-' : bookings.filter((b) => b.status === 'completed').length, Icon: CalendarCheck },
+        ]}
+      />
 
       {error && <ErrorNote>{error}</ErrorNote>}
 

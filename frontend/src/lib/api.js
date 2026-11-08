@@ -54,6 +54,8 @@ export const api = {
   changePassword: (payload) =>
     request('/profile/password', { method: 'PUT', body: JSON.stringify(payload) }),
   topWorkers: () => request('/workers/top'),
+  workers: (params) => request(`/workers${query(params)}`),
+  worker: (id) => request(`/workers/${id}`),
   createJob: (payload) =>
     request('/jobs', { method: 'POST', body: JSON.stringify(payload) }),
   myJobs: () => request('/jobs/mine'),

@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 import { Alert, Button, Field } from '../components/ui';
+import { Avatar, AvailabilityChip, Location, formatDate } from '../components/WorkerBits';
 
 const LANGUAGES = [
   { value: 'en', label: 'English' },
@@ -165,15 +168,103 @@ function PasswordForm() {
   );
 }
 
+function Header() {
+  const { user } = useAuth();
+  const isWorker = user.role === 'worker';
+  const profile = user.worker_profile;
+
+  return (
+    <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+      <div className="flex flex-wrap items-start gap-4">
+        <Avatar name={user.name} size="lg" />
+        <div className="min-w-0 flex-1">
+          <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{user.name}</h1>
+          <p className="break-all text-muted">{user.email}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
+              {isWorker ? 'Worker' : 'Client'}
+            </span>
+            {isWorker && profile?.skill_category && (
+              <span className="text-sm capitalize text-muted">{profile.skill_category}</span>
+            )}
+            {isWorker && <Location>{profile?.location}</Location>}
+            {isWorker && <AvailabilityChip available={Boolean(profile?.is_available)} />}
+          </div>
+        </div>
+
+        {isWorker && (
+          <div className="rounded-2xl bg-accent-soft px-5 py-3 text-center">
+            <p className="flex items-center justify-center gap-1.5 text-2xl font-bold tabular-nums text-ink">
+              <ShieldCheck className="size-5 text-accent" aria-hidden="true" />
+              {Number(profile?.trust_score ?? 0).toFixed(2)}
+            </p>
+            <p className="text-xs text-muted">
+              Trust score, {profile?.vouch_count ?? 0} {profile?.vouch_count === 1 ? 'vouch' : 'vouches'}
+            </p>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-3">
+        {isWorker ? (
+          <Link
+            to={`/dashboard/workers/${user.id}`}
+            className="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-sm font-semibold text-brand hover:bg-brand-soft"
+          >
+            See how clients see you
+          </Link>
+        ) : (
+          <Link
+            to="/post-job"
+            className="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-sm font-semibold text-brand hover:bg-brand-soft"
+          >
+            Post a job
+          </Link>
+        )}
+        {user.created_at && (
+          <span className="inline-flex min-h-11 items-center text-sm text-muted">Member since {formatDate(user.created_at)}</span>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function Profile() {
+  const { user } = useAuth();
+  const isWorker = user.role === 'worker';
+
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight text-ink">Profile</h1>
-        <p className="mt-1 text-muted">Keep your details up to date.</p>
-      </header>
-      <DetailsForm />
-      <PasswordForm />
+      <Header />
+
+      <div className="grid gap-6 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <DetailsForm />
+        </div>
+
+        <div className="flex flex-col gap-6">
+          <PasswordForm />
+
+          <section className="rounded-2xl border border-line bg-surface p-5">
+            <h2 className="font-semibold text-ink">{isWorker ? 'Raising your trust score' : 'Looking after your account'}</h2>
+            <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-muted">
+              {isWorker ? (
+                <>
+                  <li>Finish the jobs you accept. Each good rating counts.</li>
+                  <li>Ask clients you have worked for to vouch for you.</li>
+                  <li>Keep your skill, area and bio up to date so clients can find you.</li>
+                </>
+              ) : (
+                <>
+                  <li>Use a password you do not use anywhere else.</li>
+                  <li>Rate and vouch after each finished job, it helps the next client.</li>
+                  <li>Changing your password signs out your other devices.</li>
+                </>
+              )}
+            </ul>
+          </section>
+        </div>
+      </div>
     </div>
   );
 }

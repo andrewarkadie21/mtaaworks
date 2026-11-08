@@ -132,7 +132,7 @@ export default function MatchResults() {
                         <li key={worker.worker_profile_id} className="flex flex-col gap-3 rounded-xl border border-[#e7e2d9] p-4">
                           <div className="flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="font-bold">{worker.name}</p>
+                              <Link to={`/dashboard/workers/${worker.worker_id}`} className="font-bold hover:text-[#0f5132] hover:underline">{worker.name}</Link>
                               <p className="mt-1 inline-flex items-center gap-1 text-sm text-[#57534e]"><MapPin className="size-3.5" aria-hidden="true" />{worker.location || 'Location not set'}</p>
                             </div>
                             <div className="shrink-0 text-right">
