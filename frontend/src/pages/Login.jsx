@@ -21,8 +21,8 @@ export default function Login() {
     setSubmitting(true);
 
     try {
-      await login(form);
-      navigate('/dashboard');
+      const data = await login(form);
+      navigate(data.user.role === 'admin' ? '/admin' : '/dashboard');
     } catch (err) {
       setErrors(err.errors || { general: [err.message] });
     } finally {
