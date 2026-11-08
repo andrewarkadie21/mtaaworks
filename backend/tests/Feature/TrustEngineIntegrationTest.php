@@ -111,7 +111,7 @@ class TrustEngineIntegrationTest extends TestCase
         app(TrustScoreService::class)->recompute($target->id);
 
         Http::assertSent(function ($request) use ($figure, $client) {
-            $pretrust = $request->data()['pretrust'] ?? [];
+            $pretrust = (array) ($request->data()['pretrust'] ?? []);
 
             return isset($pretrust[$figure->id], $pretrust[$client->id])
                 && abs($pretrust[$figure->id] - 1.0) < 0.0001
