@@ -34,6 +34,14 @@ async function request(endpoint, options = {}) {
   return data;
 }
 
+function query(params = {}) {
+  const clean = Object.fromEntries(
+    Object.entries(params).filter(([, value]) => value !== '' && value !== null && value !== undefined)
+  );
+  const text = new URLSearchParams(clean).toString();
+  return text ? `?${text}` : '';
+}
+
 export const api = {
   register: (payload) =>
     request('/register', { method: 'POST', body: JSON.stringify(payload) }),
@@ -65,4 +73,16 @@ export const api = {
     request(`/bookings/${id}/review`, { method: 'POST', body: JSON.stringify(payload) }),
   vouchBooking: (id, payload) =>
     request(`/bookings/${id}/vouch`, { method: 'POST', body: JSON.stringify(payload) }),
+  vouchForWorker: (workerId, payload) =>
+    request(`/workers/${workerId}/vouch`, { method: 'POST', body: JSON.stringify(payload) }),
+  adminStats: () => request('/admin/stats'),
+  adminUsers: (params) => request(`/admin/users${query(params)}`),
+  adminSuspend: (id, payload) =>
+    request(`/admin/users/${id}/suspend`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  adminCommunityFigure: (id, flag) =>
+    request(`/admin/users/${id}/community-figure`, {
+      method: 'PATCH',
+      body: JSON.stringify({ is_community_figure: flag }),
+    }),
+  adminVouches: () => request('/admin/vouches'),
 };

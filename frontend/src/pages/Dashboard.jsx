@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { ArrowRight, MapPin, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
@@ -366,6 +366,10 @@ function WorkerHome({ user, firstName }) {
 export default function Dashboard() {
   const { user } = useAuth();
   const firstName = user?.name?.split(' ')[0];
+
+  if (user?.role === 'admin') {
+    return <Navigate to="/admin" replace />;
+  }
 
   return user?.role === 'worker' ? (
     <WorkerHome user={user} firstName={firstName} />

@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\JobPostingController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\VouchController;
 use App\Http\Controllers\WorkerController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +20,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/profile/password', [ProfileController::class, 'password']);
 
     Route::get('/workers/top', [WorkerController::class, 'top']);
+    Route::post('/workers/{user}/vouch', [VouchController::class, 'store']);
+
+    Route::get('/admin/stats', [AdminController::class, 'stats']);
+    Route::get('/admin/users', [AdminController::class, 'users']);
+    Route::patch('/admin/users/{user}/suspend', [AdminController::class, 'suspend']);
+    Route::patch('/admin/users/{user}/community-figure', [AdminController::class, 'communityFigure']);
+    Route::get('/admin/vouches', [AdminController::class, 'vouches']);
 
     Route::get('/jobs', [JobPostingController::class, 'index']);
     Route::get('/jobs/mine', [JobPostingController::class, 'mine']);

@@ -1,9 +1,27 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { Briefcase, CalendarCheck, Home, LogOut, PlusCircle, Search, User } from 'lucide-react';
+import {
+  Activity,
+  Briefcase,
+  CalendarCheck,
+  Home,
+  LayoutDashboard,
+  LogOut,
+  PlusCircle,
+  Search,
+  User,
+  Users,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { Button, Logo } from './ui';
 
 function navItems(role) {
+  if (role === 'admin') {
+    return [
+      { to: '/admin', label: 'Overview', Icon: LayoutDashboard, end: true },
+      { to: '/admin/users', label: 'Users', Icon: Users },
+      { to: '/admin/activity', label: 'Activity', Icon: Activity },
+    ];
+  }
   if (role === 'worker') {
     return [
       { to: '/dashboard', label: 'Home', Icon: Home, end: true },

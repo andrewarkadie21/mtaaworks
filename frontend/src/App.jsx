@@ -7,9 +7,12 @@ import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
 import Jobs from './pages/Jobs'
 import Profile from './pages/Profile'
+import Bookings from './pages/Bookings'
 import PostJob from './pages/PostJob'
 import MatchResults from './pages/MatchResults'
-import Bookings from './pages/Bookings'
+import AdminOverview from './pages/AdminOverview'
+import AdminUsers from './pages/AdminUsers'
+import AdminActivity from './pages/AdminActivity'
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth()
@@ -30,6 +33,12 @@ function ProtectedRoute({ children }) {
   return children
 }
 
+function AdminRoute({ children }) {
+  const { user } = useAuth()
+
+  return user?.role === 'admin' ? children : <Navigate to="/dashboard" replace />
+}
+
 function App() {
   return (
     <Routes>
@@ -47,13 +56,27 @@ function App() {
           <ProtectedRoute>
             <DashboardLayout />
           </ProtectedRoute>
-          
         }
       >
         <Route index element={<Dashboard />} />
         <Route path="jobs" element={<Jobs />} />
-        <Route path="profile" element={<Profile />} />
         <Route path="bookings" element={<Bookings />} />
+        <Route path="profile" element={<Profile />} />
+      </Route>
+
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute>
+            <AdminRoute>
+              <DashboardLayout />
+            </AdminRoute>
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<AdminOverview />} />
+        <Route path="users" element={<AdminUsers />} />
+        <Route path="activity" element={<AdminActivity />} />
       </Route>
 
       <Route

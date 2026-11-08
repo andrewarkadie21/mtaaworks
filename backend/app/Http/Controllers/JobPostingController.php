@@ -82,6 +82,7 @@ class JobPostingController extends Controller
             $workers = WorkerProfile::with('user:id,name')
                 ->whereRaw('LOWER(skill_category) = ?', [strtolower($item['category'])])
                 ->where('is_available', true)
+                ->whereHas('user', fn ($q) => $q->whereNull('suspended_at'))
                 ->orderByDesc('trust_score')
                 ->limit(5)
                 ->get()

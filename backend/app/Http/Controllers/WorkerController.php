@@ -10,6 +10,7 @@ class WorkerController extends Controller
     {
         $workers = WorkerProfile::with('user:id,name')
             ->where('is_available', true)
+            ->whereHas('user', fn ($q) => $q->whereNull('suspended_at'))
             ->orderByDesc('vouch_count')
             ->orderByDesc('trust_score')
             ->limit(10)

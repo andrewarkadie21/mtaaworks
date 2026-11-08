@@ -44,7 +44,7 @@ class BookingController extends Controller
         $worker = User::with('workerProfile')->find($data['worker_id']);
 
         abort_unless($worker->role === 'worker' && $worker->workerProfile, 422, 'That user is not a worker.');
-        abort_unless($worker->workerProfile->is_available, 422, 'This worker is not available right now.');
+        abort_if($worker->suspended_at !== null, 422, 'This worker is not available right now.');
 
         $hasActive = $job->bookings()->whereIn('status', ['pending', 'confirmed'])->exists();
         abort_if($hasActive, 422, 'This job already has an active request. Cancel it first to ask someone else.');

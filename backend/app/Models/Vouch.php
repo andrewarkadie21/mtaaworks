@@ -19,7 +19,7 @@ class Vouch extends Model
         return $this->belongsTo(User::class, 'voucher_id');
     }
 
-    public function vouchedUser(): BelongsTo
+    public function vouched(): BelongsTo
     {
         return $this->belongsTo(User::class, 'vouched_user_id');
     }

@@ -23,14 +23,17 @@ from scipy.stats import beta as beta_dist
 
 @dataclass(frozen=True)
 class TrustParams:
-    damping: float = 0.15        # share of trust that returns to pre-trusted nodes each step
+    # Share of trust that returns to pre-trusted nodes at every step. 0.5 limits how much a
+    # ring of workers vouching for each other can amplify one genuine vouch (see
+    # evaluate_collusion.py); the classic EigenTrust value of 0.15 lets a ring leak trust.
+    damping: float = 0.5
     # The two settings below were chosen on development networks by evaluate_trust.py.
     vouch_strength: float = 1.0  # lambda: how many "ratings" a fully supported worker's vouches are worth
     vouch_fade: float = 20.0     # kappa: vouch influence is halved after this many ratings
     ci_level: float = 0.8        # width of the reported credible interval
 
 
-def propagate_trust(node_ids, edges, pretrust, damping=0.15, tol=1e-10, max_iter=500):
+def propagate_trust(node_ids, edges, pretrust, damping=0.5, tol=1e-10, max_iter=500):
     """EigenTrust-style global trust. Returns {node_id: trust}, summing to 1.
 
     edges: iterable of (voucher_id, vouched_id, weight). Each voucher's outgoing
