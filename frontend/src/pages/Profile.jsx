@@ -4,6 +4,7 @@ import { ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 import { Alert, Button, Field } from '../components/ui';
+import AreaSelect from '../components/AreaSelect';
 import { Avatar, AvailabilityChip, Location, formatDate } from '../components/WorkerBits';
 
 const LANGUAGES = [
@@ -98,7 +99,7 @@ function DetailsForm() {
       {isWorker && (
         <>
           <Field label="Your skill" name="skill_category" value={form.skill_category} onChange={handleChange} required placeholder="e.g. plumbing" error={errors.skill_category?.[0]} />
-          <Field label="Location" name="location" value={form.location} onChange={handleChange} placeholder="Estate or area" error={errors.location?.[0]} />
+          <AreaSelect label="Location" name="location" value={form.location} onChange={handleChange} error={errors.location?.[0]} />
           <Field label="About you" as="textarea" name="bio" rows={4} value={form.bio} onChange={handleChange} placeholder="Tell clients about your experience." error={errors.bio?.[0]} />
 
           <label className="flex min-h-12 items-center gap-3 text-ink">
@@ -184,6 +185,75 @@ function PasswordForm() {
   );
 }
 
+function TwoFactorCard() {
+  const { user, updateUser } = useAuth();
+  const on = Boolean(user.two_factor_enabled);
+  const isAdmin = user.role === 'admin';
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [saved, setSaved] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function toggle(e) {
+    e.preventDefault();
+    setError('');
+    setSaved('');
+    setBusy(true);
+    try {
+      const updated = await api.setTwoFactor({ enabled: !on, password });
+      updateUser(updated);
+      setPassword('');
+      setSaved(on ? 'Email code turned off.' : 'Email code turned on. We will email you a code each time you log in.');
+    } catch (err) {
+      setError(err.errors?.password?.[0] || err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form onSubmit={toggle} className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-bold text-ink">Login code by email</h2>
+          <p className="mt-1 text-sm text-muted">
+            A 6-digit code is emailed to you each time you log in with your password, so a stolen password is not enough.
+          </p>
+        </div>
+        <span
+          className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${on || isAdmin ? 'bg-brand-soft text-brand' : 'bg-bg text-muted'}`}
+        >
+          {on || isAdmin ? 'On' : 'Off'}
+        </span>
+      </div>
+
+      {error && <Alert>{error}</Alert>}
+      {saved && <Success>{saved}</Success>}
+
+      {isAdmin ? (
+        <p className="text-sm text-muted">This is always on for administrator accounts.</p>
+      ) : !user.has_password ? (
+        <p className="text-sm text-muted">Set a password above first. Google sign-in already has its own protection.</p>
+      ) : (
+        <>
+          <Field
+            label="Your password"
+            type="password"
+            name="two_factor_password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <Button type="submit" variant="brand" disabled={busy} className="w-full">
+            {busy ? 'Saving...' : on ? 'Turn off' : 'Turn on'}
+          </Button>
+        </>
+      )}
+    </form>
+  );
+}
+
 function Header() {
   const { user } = useAuth();
   const isWorker = user.role === 'worker';
@@ -260,6 +330,7 @@ export default function Profile() {
 
         <div className="flex flex-col gap-6">
           <PasswordForm />
+          <TwoFactorCard />
 
           <section className="rounded-2xl border border-line bg-surface p-5">
             <h2 className="font-semibold text-ink">{isWorker ? 'Raising your trust score' : 'Looking after your account'}</h2>

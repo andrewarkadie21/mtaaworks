@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminAnalyticsController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\GoogleAuthController;
@@ -10,21 +11,27 @@ use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\VouchController;
+use App\Http\Controllers\TwoFactorController;
 use App\Http\Controllers\WorkerController;
+use App\Http\Middleware\EnforceIdleTimeout;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/auth/google', [GoogleAuthController::class, 'handle']);
+Route::post('/login/verify', [TwoFactorController::class, 'verify'])->middleware('throttle:10,1');
+Route::post('/login/resend', [TwoFactorController::class, 'resend'])->middleware('throttle:6,1');
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', EnforceIdleTimeout::class])->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
 
     Route::patch('/profile', [ProfileController::class, 'update']);
     Route::put('/profile/password', [ProfileController::class, 'password']);
     Route::post('/profile/password/set', [PasswordController::class, 'set']);
+    Route::post('/profile/two-factor', [TwoFactorController::class, 'toggle']);
 
+    Route::get('/areas', [AreaController::class, 'index']);
     Route::get('/notifications', [NotificationController::class, 'index']);
     Route::post('/notifications/read-all', [NotificationController::class, 'readAll']);
     Route::post('/notifications/{notification}/read', [NotificationController::class, 'read']);

@@ -4,14 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Models\JobPosting;
 use App\Models\WorkerProfile;
+use App\Services\LocationService;
 use App\Services\MatchingService;
+use App\Services\WorkerRanker;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class JobPostingController extends Controller
 {
-    public function __construct(private MatchingService $matching)
-    {
+    public function __construct(
+        private MatchingService $matching,
+        private WorkerRanker $ranker,
+        private LocationService $locations,
+    ) {
     }
 
     public function index()
@@ -59,9 +64,17 @@ class JobPostingController extends Controller
         return response()->json($job, 201);
     }
 
+    /**
+     * GET /api/jobs/{job}/matches?sort=best|closest|top
+     *
+     * The ML service picks the likely skill categories. Inside each category, workers are
+     * ranked by trust and closeness to the job's area (see WorkerRanker).
+     */
     public function matches(Request $request, JobPosting $job)
     {
         abort_unless($job->client_id === $request->user()->id, 403);
+
+        $sort = in_array($request->query('sort'), ['best', 'closest', 'top'], true) ? $request->query('sort') : 'best';
 
         $ranked = $this->matching->rank($job->title . '. ' . $job->description);
 
@@ -69,6 +82,8 @@ class JobPostingController extends Controller
             return response()->json([
                 'job' => $job,
                 'matches' => [],
+                'sort' => $sort,
+                'job_location_known' => $this->locations->find($job->location) !== null,
                 'message' => 'The matching service is unavailable right now. Please try again shortly.',
             ]);
         }
@@ -78,34 +93,26 @@ class JobPostingController extends Controller
             $job->save();
         }
 
-        $matches = collect($ranked)->take(3)->map(function ($item) {
-            $workers = WorkerProfile::with('user:id,name')
+        $matches = collect($ranked)->take(3)->map(function ($item) use ($job, $sort) {
+            $profiles = WorkerProfile::with('user:id,name')
                 ->whereRaw('LOWER(skill_category) = ?', [strtolower($item['category'])])
                 ->where('is_available', true)
                 ->whereHas('user', fn ($q) => $q->whereNull('suspended_at'))
                 ->orderByDesc('trust_score')
-                ->limit(5)
-                ->get()
-                ->map(fn ($profile) => [
-                    'worker_profile_id' => $profile->id,
-                    'worker_id' => $profile->user_id,
-                    'name' => $profile->user?->name,
-                    'trust_score' => $profile->trust_score,
-                    'vouch_count' => $profile->vouch_count,
-                    'location' => $profile->location,
-                    'bio' => $profile->bio,
-                ]);
+                ->get();
 
             return [
                 'category' => $item['category'],
                 'score' => $item['score'],
-                'workers' => $workers,
+                'workers' => $this->ranker->rank($profiles, $job->location, $sort),
             ];
         })->values();
 
         return response()->json([
             'job' => $job,
             'matches' => $matches,
+            'sort' => $sort,
+            'job_location_known' => $this->locations->find($job->location) !== null,
             'message' => null,
         ]);
     }

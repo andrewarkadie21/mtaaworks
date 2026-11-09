@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { api } from '../lib/api';
+import IdleGuard from '../components/IdleGuard';
 
 const AuthContext = createContext(null);
 
@@ -34,8 +35,11 @@ export function AuthProvider({ children }) {
 
   async function login(payload) {
     const data = await api.login(payload);
-    localStorage.setItem('mtaaworks_token', data.token);
-    setUser(data.user);
+    // With the emailed code switched on there is no token yet; the login page asks for the code.
+    if (data.token) {
+      localStorage.setItem('mtaaworks_token', data.token);
+      setUser(data.user);
+    }
     return data;
   }
 
@@ -44,6 +48,11 @@ export function AuthProvider({ children }) {
     localStorage.setItem('mtaaworks_token', data.token);
     setUser(data.user);
     return data;
+  }
+
+  async function timeOut() {
+    await logout();
+    window.location.assign('/login?reason=idle');
   }
 
   async function logout() {
@@ -61,8 +70,9 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, register, login, finishGoogleLogin, logout, updateUser }}>
+    <AuthContext.Provider value={{ user, loading, register, login, finishLogin: finishGoogleLogin, finishGoogleLogin, logout, updateUser }}>
       {children}
+      {user && <IdleGuard key={user.id} role={user.role} onTimeout={timeOut} />}
     </AuthContext.Provider>
   );
 }

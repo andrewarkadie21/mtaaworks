@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\WorkerProfile;
+use App\Services\TwoFactorService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -52,7 +53,7 @@ class AuthController extends Controller
         ], 201);
     }
 
-    public function login(Request $request)
+    public function login(Request $request, TwoFactorService $twoFactor)
     {
         $credentials = $request->validate([
             'email' => ['required', 'email'],
@@ -70,6 +71,26 @@ class AuthController extends Controller
         if ($user->suspended_at) {
             throw ValidationException::withMessages([
                 'email' => ['This account has been suspended. Please contact the MtaaWorks administrators.'],
+            ]);
+        }
+
+        // Second step: email a 6-digit code instead of handing out a token yet.
+        if ($twoFactor->required($user)) {
+            try {
+                $row = $twoFactor->start($user);
+            } catch (\Throwable $e) {
+                report($e);
+
+                return response()->json([
+                    'message' => 'We could not send your login code right now. Please try again in a moment.',
+                ], 503);
+            }
+
+            return response()->json([
+                'status' => 'two_factor_required',
+                'challenge' => $row->challenge,
+                'email' => TwoFactorService::mask($user->email),
+                'expires_in' => config('security.code_ttl_minutes') * 60,
             ]);
         }
 

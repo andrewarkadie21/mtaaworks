@@ -97,8 +97,7 @@ export default function GoogleSignIn({ defaultRole = 'client' }) {
     };
   }, [pending]);
 
-  async function createAccount(e) {
-    e.preventDefault();
+  async function createAccount() {
     setFieldError('');
     setError('');
     setBusy(true);
@@ -121,7 +120,7 @@ export default function GoogleSignIn({ defaultRole = 'client' }) {
 
   if (pending) {
     return (
-      <form onSubmit={createAccount} className="flex flex-col gap-5">
+      <div className="flex flex-col gap-5">
         <div>
           <p className="text-lg font-semibold text-ink">Welcome, {pending.name.split(' ')[0]}!</p>
           <p className="mt-1 text-sm text-muted">
@@ -170,7 +169,7 @@ export default function GoogleSignIn({ defaultRole = 'client' }) {
           />
         )}
 
-        <Button type="submit" disabled={busy} className="w-full">
+        <Button type="button" onClick={createAccount} disabled={busy} className="w-full">
           {busy ? 'Creating account...' : 'Create my account'}
         </Button>
         <button
@@ -183,7 +182,7 @@ export default function GoogleSignIn({ defaultRole = 'client' }) {
         >
           Use a different account
         </button>
-      </form>
+      </div>
     );
   }
 

@@ -5,6 +5,17 @@ import { api } from '../lib/api';
 
 const RANK_LABELS = ['Best match', '2nd match', '3rd match'];
 
+const SORTS = [
+  { value: 'best', label: 'Best overall' },
+  { value: 'closest', label: 'Closest' },
+  { value: 'top', label: 'Top rated' },
+];
+
+function distanceText(km) {
+  if (km === null || km === undefined) return null;
+  return km < 1 ? 'Less than 1 km away' : `${km.toFixed(1)} km away`;
+}
+
 export default function MatchResults() {
   const { id } = useParams();
   const [data, setData] = useState(null);
@@ -13,12 +24,13 @@ export default function MatchResults() {
   const [active, setActive] = useState(null);
   const [requesting, setRequesting] = useState(null);
   const [requestError, setRequestError] = useState('');
+  const [sort, setSort] = useState('best');
 
   useEffect(() => {
     setLoading(true);
     setError('');
     api
-      .jobMatches(id)
+      .jobMatches(id, sort)
       .then(setData)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
@@ -33,7 +45,7 @@ export default function MatchResults() {
         )
       )
       .catch(() => {});
-  }, [id]);
+  }, [id, sort]);
 
   async function requestWorker(worker) {
     setRequesting(worker.worker_id);
@@ -68,7 +80,7 @@ export default function MatchResults() {
           </div>
         </header>
 
-        {loading && (
+        {loading && !data && (
           <div className="flex items-center gap-3 rounded-2xl border border-[#e7e2d9] bg-white p-5 text-[#57534e]" role="status">
             <span className="size-5 animate-spin rounded-full border-2 border-[#e3efe8] border-t-[#0f5132]" aria-hidden="true" />
             Finding the best matches...
@@ -98,6 +110,31 @@ export default function MatchResults() {
                 </div>
               )}
             </section>
+
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Sort workers">
+              <span className="text-sm font-semibold text-[#57534e]">Sort by</span>
+              {SORTS.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => setSort(option.value)}
+                  aria-pressed={sort === option.value}
+                  className={`min-h-10 rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f5132] ${
+                    sort === option.value
+                      ? 'border-[#0f5132] bg-[#0f5132] text-white'
+                      : 'border-[#e7e2d9] bg-white text-[#1c1917] hover:bg-[#e3efe8]'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+
+            {!data.job_location_known && (
+              <p className="rounded-xl bg-[#fef3c7] px-4 py-3 text-sm text-[#57534e]">
+                This job has no area set, so workers are ranked by trust only. Post jobs with an area to see who is closest.
+              </p>
+            )}
 
             {data.message && <p className="rounded-xl bg-[#fef3c7] px-4 py-3 text-sm text-[#57534e]">{data.message}</p>}
 
@@ -132,8 +169,8 @@ export default function MatchResults() {
                         <li key={worker.worker_profile_id} className="flex flex-col gap-3 rounded-xl border border-[#e7e2d9] p-4">
                           <div className="flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <Link to={`/dashboard/workers/${worker.worker_id}`} className="font-bold hover:text-[#0f5132] hover:underline">{worker.name}</Link>
-                              <p className="mt-1 inline-flex items-center gap-1 text-sm text-[#57534e]"><MapPin className="size-3.5" aria-hidden="true" />{worker.location || 'Location not set'}</p>
+                              <p className="font-bold">{worker.name}</p>
+                              <p className="mt-1 inline-flex items-center gap-1 text-sm text-[#57534e]"><MapPin className="size-3.5" aria-hidden="true" />{worker.location || 'Location not set'}{distanceText(worker.distance_km) && <span className="font-semibold text-[#0f5132]"> · {distanceText(worker.distance_km)}</span>}</p>
                             </div>
                             <div className="shrink-0 text-right">
                               <p className="inline-flex items-center gap-1 text-sm font-semibold"><ShieldCheck className="size-4 text-[#f59e0b]" aria-hidden="true" />{Number(worker.trust_score).toFixed(2)}</p>

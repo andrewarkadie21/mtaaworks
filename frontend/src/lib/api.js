@@ -24,6 +24,15 @@ async function request(endpoint, options = {}) {
 
   const data = await response.json();
 
+  // The server ended this login (idle too long, or the token was revoked).
+  if (response.status === 401 && token) {
+    const path = window.location.pathname;
+    if (path.startsWith('/dashboard') || path.startsWith('/admin')) {
+      localStorage.removeItem('mtaaworks_token');
+      window.location.assign('/login?reason=expired');
+    }
+  }
+
   if (!response.ok) {
     const error = new Error(data.message || 'Something went wrong');
     error.status = response.status;
@@ -47,6 +56,12 @@ export const api = {
     request('/register', { method: 'POST', body: JSON.stringify(payload) }),
   login: (payload) =>
     request('/login', { method: 'POST', body: JSON.stringify(payload) }),
+  verifyLogin: (payload) =>
+    request('/login/verify', { method: 'POST', body: JSON.stringify(payload) }),
+  resendLoginCode: (challenge) =>
+    request('/login/resend', { method: 'POST', body: JSON.stringify({ challenge }) }),
+  setTwoFactor: (payload) =>
+    request('/profile/two-factor', { method: 'POST', body: JSON.stringify(payload) }),
   googleAuth: (payload) =>
     request('/auth/google', { method: 'POST', body: JSON.stringify(payload) }),
   logout: () => request('/logout', { method: 'POST' }),
@@ -64,7 +79,8 @@ export const api = {
     request('/jobs', { method: 'POST', body: JSON.stringify(payload) }),
   myJobs: () => request('/jobs/mine'),
   openJobs: () => request('/jobs'),
-  jobMatches: (id) => request(`/jobs/${id}/matches`),
+  jobMatches: (id, sort = 'best') => request(`/jobs/${id}/matches${query({ sort })}`),
+  areas: () => request('/areas'),
   bookings: () => request('/bookings'),
   requestWorker: (jobId, workerId) =>
     request(`/jobs/${jobId}/bookings`, {
