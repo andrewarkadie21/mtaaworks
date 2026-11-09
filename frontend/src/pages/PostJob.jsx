@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft, Banknote, FileText, Languages, MapPin, Send, Sparkles } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import { api } from '../lib/api';
@@ -21,6 +21,19 @@ export default function PostJob() {
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  // null while loading, [] if the list could not be loaded (the page then shows a text box instead)
+  const [areas, setAreas] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    api
+      .areas()
+      .then((data) => active && setAreas(data.areas))
+      .catch(() => active && setAreas([]));
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function handleChange(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
@@ -136,9 +149,29 @@ export default function PostJob() {
               <div>
                 <label htmlFor="location" className="flex items-center gap-2 text-sm font-semibold text-[#1c1917]">
                   <MapPin className="size-4 text-[#0f5132]" aria-hidden="true" />
-                  Location <span className="font-normal text-[#a8a29e]">(optional)</span>
+                  Location <span className="font-normal text-[#a8a29e]">(helps find the closest workers)</span>
                 </label>
-                <input id="location" type="text" name="location" value={form.location} onChange={handleChange} placeholder="Estate or area" className={`${fieldClass} mt-2`} />
+                {areas && areas.length > 0 ? (
+                  <select id="location" name="location" value={form.location} onChange={handleChange} className={`${fieldClass} mt-2`}>
+                    <option value="">Choose your area</option>
+                    {areas.map((area) => (
+                      <option key={area} value={area}>
+                        {area}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    id="location"
+                    type="text"
+                    name="location"
+                    value={form.location}
+                    onChange={handleChange}
+                    placeholder="Estate or area"
+                    className={`${fieldClass} mt-2`}
+                  />
+                )}
+                {errors.location && <FieldError>{errors.location[0]}</FieldError>}
               </div>
 
               <div>
