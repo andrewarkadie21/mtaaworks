@@ -1,0 +1,301 @@
+method,request_id,true,predicted,rank_of_true
+TF-IDF (char 3-5),CR-PLUM-02,Plumbing,Plumbing,1
+TF-IDF (char 3-5),CR-PLUM-07,Plumbing,Plumbing,1
+TF-IDF (char 3-5),CR-PLUM-12,Plumbing,Plumbing,1
+TF-IDF (char 3-5),CR-PLUM-14,Plumbing,Carpentry,3
+TF-IDF (char 3-5),CR-PLUM-15,Plumbing,House Cleaning,2
+TF-IDF (char 3-5),CR-PLUM-18,Plumbing,Plumbing,1
+TF-IDF (char 3-5),CR-ELEC-06,Electrical Work,Electrical Work,1
+TF-IDF (char 3-5),CR-ELEC-07,Electrical Work,Electrical Work,1
+TF-IDF (char 3-5),CR-ELEC-08,Electrical Work,Electrical Work,1
+TF-IDF (char 3-5),CR-ELEC-12,Electrical Work,Moving & Errand Services,7
+TF-IDF (char 3-5),CR-ELEC-15,Electrical Work,Electrical Work,1
+TF-IDF (char 3-5),CR-ELEC-17,Electrical Work,Carpentry,3
+TF-IDF (char 3-5),CR-CARP-02,Carpentry,Carpentry,1
+TF-IDF (char 3-5),CR-CARP-04,Carpentry,Phone/Laptop Repair,3
+TF-IDF (char 3-5),CR-CARP-09,Carpentry,Plumbing,3
+TF-IDF (char 3-5),CR-CARP-10,Carpentry,Carpentry,1
+TF-IDF (char 3-5),CR-CARP-18,Carpentry,Tailoring,6
+TF-IDF (char 3-5),CR-CARP-19,Carpentry,Carpentry,1
+TF-IDF (char 3-5),CR-TAIL-03,Tailoring,Tailoring,1
+TF-IDF (char 3-5),CR-TAIL-07,Tailoring,Carpentry,2
+TF-IDF (char 3-5),CR-TAIL-11,Tailoring,Tailoring,1
+TF-IDF (char 3-5),CR-TAIL-14,Tailoring,Tailoring,1
+TF-IDF (char 3-5),CR-TAIL-15,Tailoring,Moving & Errand Services,5
+TF-IDF (char 3-5),CR-TAIL-19,Tailoring,Tailoring,1
+TF-IDF (char 3-5),CR-GRAP-02,Graphic Design,Graphic Design,1
+TF-IDF (char 3-5),CR-GRAP-06,Graphic Design,Graphic Design,1
+TF-IDF (char 3-5),CR-GRAP-11,Graphic Design,Hairdressing & Salon Services,6
+TF-IDF (char 3-5),CR-GRAP-14,Graphic Design,Moving & Errand Services,2
+TF-IDF (char 3-5),CR-GRAP-16,Graphic Design,Graphic Design,1
+TF-IDF (char 3-5),CR-GRAP-18,Graphic Design,Graphic Design,1
+TF-IDF (char 3-5),CR-HAIR-01,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+TF-IDF (char 3-5),CR-HAIR-06,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+TF-IDF (char 3-5),CR-HAIR-09,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+TF-IDF (char 3-5),CR-HAIR-14,Hairdressing & Salon Services,Electrical Work,9
+TF-IDF (char 3-5),CR-HAIR-16,Hairdressing & Salon Services,House Cleaning,2
+TF-IDF (char 3-5),CR-HAIR-20,Hairdressing & Salon Services,Graphic Design,2
+TF-IDF (char 3-5),CR-HOUS-04,House Cleaning,House Cleaning,1
+TF-IDF (char 3-5),CR-HOUS-06,House Cleaning,Moving & Errand Services,2
+TF-IDF (char 3-5),CR-HOUS-08,House Cleaning,House Cleaning,1
+TF-IDF (char 3-5),CR-HOUS-09,House Cleaning,Painting,2
+TF-IDF (char 3-5),CR-HOUS-19,House Cleaning,House Cleaning,1
+TF-IDF (char 3-5),CR-HOUS-20,House Cleaning,House Cleaning,1
+TF-IDF (char 3-5),CR-MOVI-05,Moving & Errand Services,Moving & Errand Services,1
+TF-IDF (char 3-5),CR-MOVI-07,Moving & Errand Services,Moving & Errand Services,1
+TF-IDF (char 3-5),CR-MOVI-08,Moving & Errand Services,Phone/Laptop Repair,3
+TF-IDF (char 3-5),CR-MOVI-10,Moving & Errand Services,Tailoring,9
+TF-IDF (char 3-5),CR-MOVI-15,Moving & Errand Services,Moving & Errand Services,1
+TF-IDF (char 3-5),CR-MOVI-18,Moving & Errand Services,Carpentry,6
+TF-IDF (char 3-5),CR-PAIN-02,Painting,Painting,1
+TF-IDF (char 3-5),CR-PAIN-05,Painting,Painting,1
+TF-IDF (char 3-5),CR-PAIN-12,Painting,Painting,1
+TF-IDF (char 3-5),CR-PAIN-13,Painting,Painting,1
+TF-IDF (char 3-5),CR-PAIN-16,Painting,Painting,1
+TF-IDF (char 3-5),CR-PAIN-18,Painting,Painting,1
+TF-IDF (char 3-5),CR-PHON-01,Phone/Laptop Repair,Plumbing,2
+TF-IDF (char 3-5),CR-PHON-03,Phone/Laptop Repair,Phone/Laptop Repair,1
+TF-IDF (char 3-5),CR-PHON-13,Phone/Laptop Repair,House Cleaning,3
+TF-IDF (char 3-5),CR-PHON-14,Phone/Laptop Repair,Electrical Work,2
+TF-IDF (char 3-5),CR-PHON-15,Phone/Laptop Repair,Phone/Laptop Repair,1
+TF-IDF (char 3-5),CR-PHON-17,Phone/Laptop Repair,Phone/Laptop Repair,1
+e5 zero-shot,CR-PLUM-02,Plumbing,Plumbing,1
+e5 zero-shot,CR-PLUM-07,Plumbing,Plumbing,1
+e5 zero-shot,CR-PLUM-12,Plumbing,Electrical Work,2
+e5 zero-shot,CR-PLUM-14,Plumbing,Plumbing,1
+e5 zero-shot,CR-PLUM-15,Plumbing,Plumbing,1
+e5 zero-shot,CR-PLUM-18,Plumbing,Plumbing,1
+e5 zero-shot,CR-ELEC-06,Electrical Work,Painting,2
+e5 zero-shot,CR-ELEC-07,Electrical Work,Electrical Work,1
+e5 zero-shot,CR-ELEC-08,Electrical Work,Electrical Work,1
+e5 zero-shot,CR-ELEC-12,Electrical Work,House Cleaning,3
+e5 zero-shot,CR-ELEC-15,Electrical Work,House Cleaning,5
+e5 zero-shot,CR-ELEC-17,Electrical Work,Carpentry,2
+e5 zero-shot,CR-CARP-02,Carpentry,Carpentry,1
+e5 zero-shot,CR-CARP-04,Carpentry,Carpentry,1
+e5 zero-shot,CR-CARP-09,Carpentry,Carpentry,1
+e5 zero-shot,CR-CARP-10,Carpentry,Carpentry,1
+e5 zero-shot,CR-CARP-18,Carpentry,House Cleaning,2
+e5 zero-shot,CR-CARP-19,Carpentry,Electrical Work,2
+e5 zero-shot,CR-TAIL-03,Tailoring,Tailoring,1
+e5 zero-shot,CR-TAIL-07,Tailoring,Carpentry,3
+e5 zero-shot,CR-TAIL-11,Tailoring,Carpentry,4
+e5 zero-shot,CR-TAIL-14,Tailoring,Tailoring,1
+e5 zero-shot,CR-TAIL-15,Tailoring,House Cleaning,6
+e5 zero-shot,CR-TAIL-19,Tailoring,Electrical Work,6
+e5 zero-shot,CR-GRAP-02,Graphic Design,Graphic Design,1
+e5 zero-shot,CR-GRAP-06,Graphic Design,Graphic Design,1
+e5 zero-shot,CR-GRAP-11,Graphic Design,Electrical Work,6
+e5 zero-shot,CR-GRAP-14,Graphic Design,Graphic Design,1
+e5 zero-shot,CR-GRAP-16,Graphic Design,Graphic Design,1
+e5 zero-shot,CR-GRAP-18,Graphic Design,Graphic Design,1
+e5 zero-shot,CR-HAIR-01,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+e5 zero-shot,CR-HAIR-06,Hairdressing & Salon Services,Moving & Errand Services,4
+e5 zero-shot,CR-HAIR-09,Hairdressing & Salon Services,Tailoring,2
+e5 zero-shot,CR-HAIR-14,Hairdressing & Salon Services,Tailoring,3
+e5 zero-shot,CR-HAIR-16,Hairdressing & Salon Services,Electrical Work,5
+e5 zero-shot,CR-HAIR-20,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+e5 zero-shot,CR-HOUS-04,House Cleaning,House Cleaning,1
+e5 zero-shot,CR-HOUS-06,House Cleaning,House Cleaning,1
+e5 zero-shot,CR-HOUS-08,House Cleaning,House Cleaning,1
+e5 zero-shot,CR-HOUS-09,House Cleaning,House Cleaning,1
+e5 zero-shot,CR-HOUS-19,House Cleaning,House Cleaning,1
+e5 zero-shot,CR-HOUS-20,House Cleaning,House Cleaning,1
+e5 zero-shot,CR-MOVI-05,Moving & Errand Services,Moving & Errand Services,1
+e5 zero-shot,CR-MOVI-07,Moving & Errand Services,Carpentry,2
+e5 zero-shot,CR-MOVI-08,Moving & Errand Services,Electrical Work,3
+e5 zero-shot,CR-MOVI-10,Moving & Errand Services,Electrical Work,4
+e5 zero-shot,CR-MOVI-15,Moving & Errand Services,Moving & Errand Services,1
+e5 zero-shot,CR-MOVI-18,Moving & Errand Services,Moving & Errand Services,1
+e5 zero-shot,CR-PAIN-02,Painting,Painting,1
+e5 zero-shot,CR-PAIN-05,Painting,Painting,1
+e5 zero-shot,CR-PAIN-12,Painting,Painting,1
+e5 zero-shot,CR-PAIN-13,Painting,Painting,1
+e5 zero-shot,CR-PAIN-16,Painting,Painting,1
+e5 zero-shot,CR-PAIN-18,Painting,Painting,1
+e5 zero-shot,CR-PHON-01,Phone/Laptop Repair,Plumbing,2
+e5 zero-shot,CR-PHON-03,Phone/Laptop Repair,Phone/Laptop Repair,1
+e5 zero-shot,CR-PHON-13,Phone/Laptop Repair,Carpentry,2
+e5 zero-shot,CR-PHON-14,Phone/Laptop Repair,Phone/Laptop Repair,1
+e5 zero-shot,CR-PHON-15,Phone/Laptop Repair,Phone/Laptop Repair,1
+e5 zero-shot,CR-PHON-17,Phone/Laptop Repair,Phone/Laptop Repair,1
+hybrid e5 zero-shot + char (w=0.6),CR-PLUM-02,Plumbing,Plumbing,1
+hybrid e5 zero-shot + char (w=0.6),CR-PLUM-07,Plumbing,Plumbing,1
+hybrid e5 zero-shot + char (w=0.6),CR-PLUM-12,Plumbing,Plumbing,1
+hybrid e5 zero-shot + char (w=0.6),CR-PLUM-14,Plumbing,Plumbing,1
+hybrid e5 zero-shot + char (w=0.6),CR-PLUM-15,Plumbing,Plumbing,1
+hybrid e5 zero-shot + char (w=0.6),CR-PLUM-18,Plumbing,Plumbing,1
+hybrid e5 zero-shot + char (w=0.6),CR-ELEC-06,Electrical Work,Electrical Work,1
+hybrid e5 zero-shot + char (w=0.6),CR-ELEC-07,Electrical Work,Electrical Work,1
+hybrid e5 zero-shot + char (w=0.6),CR-ELEC-08,Electrical Work,Electrical Work,1
+hybrid e5 zero-shot + char (w=0.6),CR-ELEC-12,Electrical Work,House Cleaning,6
+hybrid e5 zero-shot + char (w=0.6),CR-ELEC-15,Electrical Work,Electrical Work,1
+hybrid e5 zero-shot + char (w=0.6),CR-ELEC-17,Electrical Work,Carpentry,2
+hybrid e5 zero-shot + char (w=0.6),CR-CARP-02,Carpentry,Carpentry,1
+hybrid e5 zero-shot + char (w=0.6),CR-CARP-04,Carpentry,Carpentry,1
+hybrid e5 zero-shot + char (w=0.6),CR-CARP-09,Carpentry,Carpentry,1
+hybrid e5 zero-shot + char (w=0.6),CR-CARP-10,Carpentry,Carpentry,1
+hybrid e5 zero-shot + char (w=0.6),CR-CARP-18,Carpentry,Tailoring,4
+hybrid e5 zero-shot + char (w=0.6),CR-CARP-19,Carpentry,Carpentry,1
+hybrid e5 zero-shot + char (w=0.6),CR-TAIL-03,Tailoring,Tailoring,1
+hybrid e5 zero-shot + char (w=0.6),CR-TAIL-07,Tailoring,Carpentry,3
+hybrid e5 zero-shot + char (w=0.6),CR-TAIL-11,Tailoring,Tailoring,1
+hybrid e5 zero-shot + char (w=0.6),CR-TAIL-14,Tailoring,Tailoring,1
+hybrid e5 zero-shot + char (w=0.6),CR-TAIL-15,Tailoring,House Cleaning,6
+hybrid e5 zero-shot + char (w=0.6),CR-TAIL-19,Tailoring,Tailoring,1
+hybrid e5 zero-shot + char (w=0.6),CR-GRAP-02,Graphic Design,Graphic Design,1
+hybrid e5 zero-shot + char (w=0.6),CR-GRAP-06,Graphic Design,Graphic Design,1
+hybrid e5 zero-shot + char (w=0.6),CR-GRAP-11,Graphic Design,Carpentry,5
+hybrid e5 zero-shot + char (w=0.6),CR-GRAP-14,Graphic Design,Graphic Design,1
+hybrid e5 zero-shot + char (w=0.6),CR-GRAP-16,Graphic Design,Graphic Design,1
+hybrid e5 zero-shot + char (w=0.6),CR-GRAP-18,Graphic Design,Graphic Design,1
+hybrid e5 zero-shot + char (w=0.6),CR-HAIR-01,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+hybrid e5 zero-shot + char (w=0.6),CR-HAIR-06,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+hybrid e5 zero-shot + char (w=0.6),CR-HAIR-09,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+hybrid e5 zero-shot + char (w=0.6),CR-HAIR-14,Hairdressing & Salon Services,Tailoring,6
+hybrid e5 zero-shot + char (w=0.6),CR-HAIR-16,Hairdressing & Salon Services,House Cleaning,3
+hybrid e5 zero-shot + char (w=0.6),CR-HAIR-20,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+hybrid e5 zero-shot + char (w=0.6),CR-HOUS-04,House Cleaning,House Cleaning,1
+hybrid e5 zero-shot + char (w=0.6),CR-HOUS-06,House Cleaning,House Cleaning,1
+hybrid e5 zero-shot + char (w=0.6),CR-HOUS-08,House Cleaning,House Cleaning,1
+hybrid e5 zero-shot + char (w=0.6),CR-HOUS-09,House Cleaning,House Cleaning,1
+hybrid e5 zero-shot + char (w=0.6),CR-HOUS-19,House Cleaning,House Cleaning,1
+hybrid e5 zero-shot + char (w=0.6),CR-HOUS-20,House Cleaning,House Cleaning,1
+hybrid e5 zero-shot + char (w=0.6),CR-MOVI-05,Moving & Errand Services,Moving & Errand Services,1
+hybrid e5 zero-shot + char (w=0.6),CR-MOVI-07,Moving & Errand Services,Moving & Errand Services,1
+hybrid e5 zero-shot + char (w=0.6),CR-MOVI-08,Moving & Errand Services,House Cleaning,2
+hybrid e5 zero-shot + char (w=0.6),CR-MOVI-10,Moving & Errand Services,Tailoring,5
+hybrid e5 zero-shot + char (w=0.6),CR-MOVI-15,Moving & Errand Services,Moving & Errand Services,1
+hybrid e5 zero-shot + char (w=0.6),CR-MOVI-18,Moving & Errand Services,Moving & Errand Services,1
+hybrid e5 zero-shot + char (w=0.6),CR-PAIN-02,Painting,Painting,1
+hybrid e5 zero-shot + char (w=0.6),CR-PAIN-05,Painting,Painting,1
+hybrid e5 zero-shot + char (w=0.6),CR-PAIN-12,Painting,Painting,1
+hybrid e5 zero-shot + char (w=0.6),CR-PAIN-13,Painting,Painting,1
+hybrid e5 zero-shot + char (w=0.6),CR-PAIN-16,Painting,Painting,1
+hybrid e5 zero-shot + char (w=0.6),CR-PAIN-18,Painting,Painting,1
+hybrid e5 zero-shot + char (w=0.6),CR-PHON-01,Phone/Laptop Repair,Plumbing,2
+hybrid e5 zero-shot + char (w=0.6),CR-PHON-03,Phone/Laptop Repair,Phone/Laptop Repair,1
+hybrid e5 zero-shot + char (w=0.6),CR-PHON-13,Phone/Laptop Repair,Carpentry,2
+hybrid e5 zero-shot + char (w=0.6),CR-PHON-14,Phone/Laptop Repair,Phone/Laptop Repair,1
+hybrid e5 zero-shot + char (w=0.6),CR-PHON-15,Phone/Laptop Repair,Phone/Laptop Repair,1
+hybrid e5 zero-shot + char (w=0.6),CR-PHON-17,Phone/Laptop Repair,Phone/Laptop Repair,1
+e5 fine-tuned (1 epochs),CR-PLUM-02,Plumbing,Plumbing,1
+e5 fine-tuned (1 epochs),CR-PLUM-07,Plumbing,Plumbing,1
+e5 fine-tuned (1 epochs),CR-PLUM-12,Plumbing,Carpentry,8
+e5 fine-tuned (1 epochs),CR-PLUM-14,Plumbing,Plumbing,1
+e5 fine-tuned (1 epochs),CR-PLUM-15,Plumbing,Plumbing,1
+e5 fine-tuned (1 epochs),CR-PLUM-18,Plumbing,Plumbing,1
+e5 fine-tuned (1 epochs),CR-ELEC-06,Electrical Work,Electrical Work,1
+e5 fine-tuned (1 epochs),CR-ELEC-07,Electrical Work,Electrical Work,1
+e5 fine-tuned (1 epochs),CR-ELEC-08,Electrical Work,Electrical Work,1
+e5 fine-tuned (1 epochs),CR-ELEC-12,Electrical Work,Electrical Work,1
+e5 fine-tuned (1 epochs),CR-ELEC-15,Electrical Work,Electrical Work,1
+e5 fine-tuned (1 epochs),CR-ELEC-17,Electrical Work,Electrical Work,1
+e5 fine-tuned (1 epochs),CR-CARP-02,Carpentry,Carpentry,1
+e5 fine-tuned (1 epochs),CR-CARP-04,Carpentry,Carpentry,1
+e5 fine-tuned (1 epochs),CR-CARP-09,Carpentry,Carpentry,1
+e5 fine-tuned (1 epochs),CR-CARP-10,Carpentry,Carpentry,1
+e5 fine-tuned (1 epochs),CR-CARP-18,Carpentry,Tailoring,3
+e5 fine-tuned (1 epochs),CR-CARP-19,Carpentry,Carpentry,1
+e5 fine-tuned (1 epochs),CR-TAIL-03,Tailoring,Tailoring,1
+e5 fine-tuned (1 epochs),CR-TAIL-07,Tailoring,Painting,5
+e5 fine-tuned (1 epochs),CR-TAIL-11,Tailoring,Carpentry,2
+e5 fine-tuned (1 epochs),CR-TAIL-14,Tailoring,Tailoring,1
+e5 fine-tuned (1 epochs),CR-TAIL-15,Tailoring,Tailoring,1
+e5 fine-tuned (1 epochs),CR-TAIL-19,Tailoring,Carpentry,2
+e5 fine-tuned (1 epochs),CR-GRAP-02,Graphic Design,Graphic Design,1
+e5 fine-tuned (1 epochs),CR-GRAP-06,Graphic Design,Graphic Design,1
+e5 fine-tuned (1 epochs),CR-GRAP-11,Graphic Design,Graphic Design,1
+e5 fine-tuned (1 epochs),CR-GRAP-14,Graphic Design,Graphic Design,1
+e5 fine-tuned (1 epochs),CR-GRAP-16,Graphic Design,Graphic Design,1
+e5 fine-tuned (1 epochs),CR-GRAP-18,Graphic Design,Graphic Design,1
+e5 fine-tuned (1 epochs),CR-HAIR-01,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+e5 fine-tuned (1 epochs),CR-HAIR-06,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+e5 fine-tuned (1 epochs),CR-HAIR-09,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+e5 fine-tuned (1 epochs),CR-HAIR-14,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+e5 fine-tuned (1 epochs),CR-HAIR-16,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+e5 fine-tuned (1 epochs),CR-HAIR-20,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+e5 fine-tuned (1 epochs),CR-HOUS-04,House Cleaning,House Cleaning,1
+e5 fine-tuned (1 epochs),CR-HOUS-06,House Cleaning,House Cleaning,1
+e5 fine-tuned (1 epochs),CR-HOUS-08,House Cleaning,House Cleaning,1
+e5 fine-tuned (1 epochs),CR-HOUS-09,House Cleaning,House Cleaning,1
+e5 fine-tuned (1 epochs),CR-HOUS-19,House Cleaning,Plumbing,2
+e5 fine-tuned (1 epochs),CR-HOUS-20,House Cleaning,House Cleaning,1
+e5 fine-tuned (1 epochs),CR-MOVI-05,Moving & Errand Services,Moving & Errand Services,1
+e5 fine-tuned (1 epochs),CR-MOVI-07,Moving & Errand Services,Moving & Errand Services,1
+e5 fine-tuned (1 epochs),CR-MOVI-08,Moving & Errand Services,Moving & Errand Services,1
+e5 fine-tuned (1 epochs),CR-MOVI-10,Moving & Errand Services,Moving & Errand Services,1
+e5 fine-tuned (1 epochs),CR-MOVI-15,Moving & Errand Services,Moving & Errand Services,1
+e5 fine-tuned (1 epochs),CR-MOVI-18,Moving & Errand Services,Moving & Errand Services,1
+e5 fine-tuned (1 epochs),CR-PAIN-02,Painting,Painting,1
+e5 fine-tuned (1 epochs),CR-PAIN-05,Painting,Painting,1
+e5 fine-tuned (1 epochs),CR-PAIN-12,Painting,Painting,1
+e5 fine-tuned (1 epochs),CR-PAIN-13,Painting,Painting,1
+e5 fine-tuned (1 epochs),CR-PAIN-16,Painting,Painting,1
+e5 fine-tuned (1 epochs),CR-PAIN-18,Painting,Graphic Design,2
+e5 fine-tuned (1 epochs),CR-PHON-01,Phone/Laptop Repair,Phone/Laptop Repair,1
+e5 fine-tuned (1 epochs),CR-PHON-03,Phone/Laptop Repair,Phone/Laptop Repair,1
+e5 fine-tuned (1 epochs),CR-PHON-13,Phone/Laptop Repair,Phone/Laptop Repair,1
+e5 fine-tuned (1 epochs),CR-PHON-14,Phone/Laptop Repair,Phone/Laptop Repair,1
+e5 fine-tuned (1 epochs),CR-PHON-15,Phone/Laptop Repair,Phone/Laptop Repair,1
+e5 fine-tuned (1 epochs),CR-PHON-17,Phone/Laptop Repair,Phone/Laptop Repair,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PLUM-02,Plumbing,Plumbing,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PLUM-07,Plumbing,Plumbing,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PLUM-12,Plumbing,Carpentry,6
+hybrid e5 fine-tuned + char (w=0.9),CR-PLUM-14,Plumbing,Plumbing,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PLUM-15,Plumbing,Plumbing,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PLUM-18,Plumbing,Plumbing,1
+hybrid e5 fine-tuned + char (w=0.9),CR-ELEC-06,Electrical Work,Electrical Work,1
+hybrid e5 fine-tuned + char (w=0.9),CR-ELEC-07,Electrical Work,Electrical Work,1
+hybrid e5 fine-tuned + char (w=0.9),CR-ELEC-08,Electrical Work,Electrical Work,1
+hybrid e5 fine-tuned + char (w=0.9),CR-ELEC-12,Electrical Work,Carpentry,2
+hybrid e5 fine-tuned + char (w=0.9),CR-ELEC-15,Electrical Work,Electrical Work,1
+hybrid e5 fine-tuned + char (w=0.9),CR-ELEC-17,Electrical Work,Electrical Work,1
+hybrid e5 fine-tuned + char (w=0.9),CR-CARP-02,Carpentry,Carpentry,1
+hybrid e5 fine-tuned + char (w=0.9),CR-CARP-04,Carpentry,Carpentry,1
+hybrid e5 fine-tuned + char (w=0.9),CR-CARP-09,Carpentry,Carpentry,1
+hybrid e5 fine-tuned + char (w=0.9),CR-CARP-10,Carpentry,Carpentry,1
+hybrid e5 fine-tuned + char (w=0.9),CR-CARP-18,Carpentry,Tailoring,3
+hybrid e5 fine-tuned + char (w=0.9),CR-CARP-19,Carpentry,Carpentry,1
+hybrid e5 fine-tuned + char (w=0.9),CR-TAIL-03,Tailoring,Tailoring,1
+hybrid e5 fine-tuned + char (w=0.9),CR-TAIL-07,Tailoring,Carpentry,5
+hybrid e5 fine-tuned + char (w=0.9),CR-TAIL-11,Tailoring,Carpentry,2
+hybrid e5 fine-tuned + char (w=0.9),CR-TAIL-14,Tailoring,Tailoring,1
+hybrid e5 fine-tuned + char (w=0.9),CR-TAIL-15,Tailoring,Tailoring,1
+hybrid e5 fine-tuned + char (w=0.9),CR-TAIL-19,Tailoring,Carpentry,2
+hybrid e5 fine-tuned + char (w=0.9),CR-GRAP-02,Graphic Design,Graphic Design,1
+hybrid e5 fine-tuned + char (w=0.9),CR-GRAP-06,Graphic Design,Graphic Design,1
+hybrid e5 fine-tuned + char (w=0.9),CR-GRAP-11,Graphic Design,Graphic Design,1
+hybrid e5 fine-tuned + char (w=0.9),CR-GRAP-14,Graphic Design,Graphic Design,1
+hybrid e5 fine-tuned + char (w=0.9),CR-GRAP-16,Graphic Design,Graphic Design,1
+hybrid e5 fine-tuned + char (w=0.9),CR-GRAP-18,Graphic Design,Graphic Design,1
+hybrid e5 fine-tuned + char (w=0.9),CR-HAIR-01,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+hybrid e5 fine-tuned + char (w=0.9),CR-HAIR-06,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+hybrid e5 fine-tuned + char (w=0.9),CR-HAIR-09,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+hybrid e5 fine-tuned + char (w=0.9),CR-HAIR-14,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+hybrid e5 fine-tuned + char (w=0.9),CR-HAIR-16,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+hybrid e5 fine-tuned + char (w=0.9),CR-HAIR-20,Hairdressing & Salon Services,Hairdressing & Salon Services,1
+hybrid e5 fine-tuned + char (w=0.9),CR-HOUS-04,House Cleaning,House Cleaning,1
+hybrid e5 fine-tuned + char (w=0.9),CR-HOUS-06,House Cleaning,House Cleaning,1
+hybrid e5 fine-tuned + char (w=0.9),CR-HOUS-08,House Cleaning,House Cleaning,1
+hybrid e5 fine-tuned + char (w=0.9),CR-HOUS-09,House Cleaning,House Cleaning,1
+hybrid e5 fine-tuned + char (w=0.9),CR-HOUS-19,House Cleaning,House Cleaning,1
+hybrid e5 fine-tuned + char (w=0.9),CR-HOUS-20,House Cleaning,House Cleaning,1
+hybrid e5 fine-tuned + char (w=0.9),CR-MOVI-05,Moving & Errand Services,Moving & Errand Services,1
+hybrid e5 fine-tuned + char (w=0.9),CR-MOVI-07,Moving & Errand Services,Moving & Errand Services,1
+hybrid e5 fine-tuned + char (w=0.9),CR-MOVI-08,Moving & Errand Services,Moving & Errand Services,1
+hybrid e5 fine-tuned + char (w=0.9),CR-MOVI-10,Moving & Errand Services,Moving & Errand Services,1
+hybrid e5 fine-tuned + char (w=0.9),CR-MOVI-15,Moving & Errand Services,Moving & Errand Services,1
+hybrid e5 fine-tuned + char (w=0.9),CR-MOVI-18,Moving & Errand Services,Moving & Errand Services,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PAIN-02,Painting,Painting,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PAIN-05,Painting,Painting,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PAIN-12,Painting,Painting,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PAIN-13,Painting,Painting,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PAIN-16,Painting,Painting,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PAIN-18,Painting,Graphic Design,2
+hybrid e5 fine-tuned + char (w=0.9),CR-PHON-01,Phone/Laptop Repair,Phone/Laptop Repair,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PHON-03,Phone/Laptop Repair,Phone/Laptop Repair,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PHON-13,Phone/Laptop Repair,Phone/Laptop Repair,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PHON-14,Phone/Laptop Repair,Phone/Laptop Repair,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PHON-15,Phone/Laptop Repair,Phone/Laptop Repair,1
+hybrid e5 fine-tuned + char (w=0.9),CR-PHON-17,Phone/Laptop Repair,Phone/Laptop Repair,1

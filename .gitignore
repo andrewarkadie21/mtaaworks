@@ -15,3 +15,6 @@ ml-service/__pycache__/
 # General
 .DS_Store
 apply_stage_*.sh
+
+# Fine-tuned models (large; never commit)
+ml-service/models/
