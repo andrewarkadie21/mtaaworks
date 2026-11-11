@@ -4,9 +4,11 @@ MtaaWorks ML service.
 POST /match  {"text": "..."}  ->  ranked skill categories for a job request.
 POST /trust-score  {workers, vouches, pretrust}  ->  trust score for each worker.
 
-Method: a hybrid of two scorers, mixed with a weight chosen on the training
-split of the dataset (see evaluate_baselines.py):
-  1. zero-shot multilingual-e5-small cosine similarity to the worker profiles
+Method: a hybrid of two scorers, mixed with a weight chosen without the
+held-out evaluation requests:
+  1. multilingual-e5-small cosine similarity to the worker profiles. The model
+     fine-tuned by finetune_matcher.py (models/e5-small-mtaaworks) is used when
+     that folder exists; otherwise the zero-shot model from Hugging Face is used.
   2. character n-gram TF-IDF cosine similarity to the same profiles
 Each scorer rates a category by its best-matching profile. Each request's ten
 category scores are z-scored per scorer, then mixed with EMBEDDING_WEIGHT.
@@ -24,9 +26,18 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 from trust_api import router as trust_router
 
-MODEL_ID = "intfloat/multilingual-e5-small"
 PREFIX = "query: "
-EMBEDDING_WEIGHT = 0.6  # chosen on the 140 training requests
+FINETUNED_DIR = Path(__file__).parent / "models" / "e5-small-mtaaworks"
+
+# Each weight belongs to its own model, so the two always change together.
+if FINETUNED_DIR.exists():
+    MODEL_ID = str(FINETUNED_DIR)
+    MODEL_NAME = "multilingual-e5-small fine-tuned (MtaaWorks)"
+    EMBEDDING_WEIGHT = 0.9  # chosen by cross-validation in finetune_matcher.py
+else:
+    MODEL_ID = "intfloat/multilingual-e5-small"
+    MODEL_NAME = "multilingual-e5-small zero-shot"
+    EMBEDDING_WEIGHT = 0.6  # chosen on the 140 training requests (evaluate_baselines.py)
 
 DATA_DIR = Path(__file__).parent / "data"
 DATA_FILE = DATA_DIR / "mtaaworks_dataset.xlsx"
@@ -63,6 +74,7 @@ async def lifespan(app: FastAPI):
     )
     tfidf.fit(fit_texts)
 
+    print(f"Matching model: {MODEL_NAME} (embedding weight {EMBEDDING_WEIGHT})")
     model = SentenceTransformer(MODEL_ID)
     embeddings = model.encode(
         [PREFIX + t for t in profiles["text"]], normalize_embeddings=True
@@ -90,7 +102,7 @@ class MatchRequest(BaseModel):
 def read_root():
     return {
         "status": "MtaaWorks ML service is running",
-        "method": f"hybrid e5 + char TF-IDF (embedding weight {EMBEDDING_WEIGHT})",
+        "method": f"hybrid {MODEL_NAME} + char TF-IDF (embedding weight {EMBEDDING_WEIGHT})",
     }
 
 
@@ -122,4 +134,4 @@ def match(req: MatchRequest):
         for i, category in enumerate(categories)
     ]
     results.sort(key=lambda item: -item["score"])
-    return {"model": MODEL_ID, "weight": EMBEDDING_WEIGHT, "matches": results}
+    return {"model": MODEL_NAME, "weight": EMBEDDING_WEIGHT, "matches": results}
