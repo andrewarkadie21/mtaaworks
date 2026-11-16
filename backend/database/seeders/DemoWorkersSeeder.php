@@ -9,7 +9,8 @@ use App\Services\TrustScoreService;
 use Illuminate\Database\Seeder;
 
 /**
- * Demo accounts spread over Nairobi, for trying out location-aware matching.
+ * Demo accounts spread over Nairobi, for trying out matching in all ten skill categories
+ * and location-aware ranking (at least three workers per category, in different areas).
  *
  * Vouches are real rows in the vouches table, and the trust scores and vouch counts
  * are worked out by the app's own trust engine, not typed in by hand.
@@ -41,6 +42,35 @@ class DemoWorkersSeeder extends Seeder
 
             ['Lucy Wambui', 'lucy.wambui', 'Painting', 'Roysambu', 3, 'Interior and exterior painting.'],
             ['Moses Kariuki', 'moses.kariuki', 'Painting', 'Karen', 6, 'Painting, plastering and finishing.'],
+            ['Collins Omondi', 'collins.omondi', 'Painting', 'Embakasi', 1, 'Room painting and touch-ups at fair prices.'],
+
+            ['John Njoroge', 'john.njoroge', 'Carpentry', 'Kahawa West', 5, 'Doors, wardrobes and kitchen cabinets made to measure.'],
+            ['Stephen Kimani', 'stephen.kimani', 'Carpentry', 'Kawangware', 2, 'Furniture repairs, beds and shelves.'],
+            ['Isaac Mutiso', 'isaac.mutiso', 'Carpentry', 'Utawala', 7, 'Roofing timber, ceilings and door fitting.'],
+
+            ['Esther Atieno', 'esther.atieno', 'Tailoring', 'Githurai', 3, 'Dresses, school uniforms and alterations.'],
+            ['Rose Wairimu', 'rose.wairimu', 'Tailoring', 'Ngara', 6, 'Suits, kitenge outfits and quick alterations.'],
+            ['Zawadi Mwende', 'zawadi.mwende', 'Tailoring', 'Langata', 1, 'Curtains, repairs and simple tailoring.'],
+
+            ['Nelson Ochieng', 'nelson.ochieng', 'Graphic Design', 'Kilimani', 6, 'Logos, posters and social media designs.'],
+            ['Wanjiku Maina', 'wanjiku.maina', 'Graphic Design', 'Ruaraka', 2, 'Business cards, flyers and banners.'],
+            ['Abdi Yusuf', 'abdi.yusuf', 'Graphic Design', 'South B', 4, 'Brand design and menus for small businesses.'],
+
+            ['Mary Nyambura', 'mary.nyambura', 'Hairdressing & Salon Services', 'Kasarani', 5, 'Braiding, weaves and natural hair care.'],
+            ['Joy Akinyi', 'joy.akinyi', 'Hairdressing & Salon Services', 'Kibera', 2, 'Home visits for braids and cornrows.'],
+            ['Halima Said', 'halima.said', 'Hairdressing & Salon Services', 'Buruburu', 7, 'Salon styling, relaxing and nail care.'],
+
+            ['Agnes Moraa', 'agnes.moraa', 'House Cleaning', 'Roysambu', 4, 'Deep cleaning, laundry and ironing.'],
+            ['Beatrice Chebet', 'beatrice.chebet', 'House Cleaning', 'Lavington', 6, 'Weekly house cleaning and move-out cleans.'],
+            ['Caroline Auma', 'caroline.auma', 'House Cleaning', 'Kayole', 1, 'Affordable cleaning and dishwashing.'],
+
+            ['Patrick Wekesa', 'patrick.wekesa', 'Moving & Errand Services', 'Kahawa Sukari', 3, 'Small moves with a pickup, deliveries and errands.'],
+            ['Felix Kiprono', 'felix.kiprono', 'Moving & Errand Services', 'Kileleshwa', 5, 'House moving, packing and lifting help.'],
+            ['Omar Abdalla', 'omar.abdalla', 'Moving & Errand Services', 'Donholm', 2, 'Market runs, parcel delivery and errands.'],
+
+            ['Dennis Macharia', 'dennis.macharia', 'Phone/Laptop Repair', 'Nairobi CBD', 8, 'Screen replacements, charging ports and laptop repairs.'],
+            ['Victor Langat', 'victor.langat', 'Phone/Laptop Repair', 'Kasarani', 3, 'Phone repairs, software fixes and data recovery.'],
+            ['Ann Mumbua', 'ann.mumbua', 'Phone/Laptop Repair', 'Rongai', 1, 'Battery and screen replacement for phones.'],
         ];
 
         $workerUsers = [];
