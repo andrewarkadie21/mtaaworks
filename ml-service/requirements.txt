@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+fastapi
+uvicorn
+gunicorn
+pydantic
+numpy
+pandas
+openpyxl
+scipy
+scikit-learn
+sentence-transformers

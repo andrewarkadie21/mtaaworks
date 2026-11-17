@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://127.0.0.1:8000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000/api';
 
 function getToken() {
   return localStorage.getItem('mtaaworks_token');
@@ -22,7 +22,12 @@ async function request(endpoint, options = {}) {
     headers,
   });
 
-  const data = await response.json();
+  // If the server sends back an HTML error page instead of JSON (e.g. the
+  // Azure API is still starting up), show a readable message instead of
+  // "Unexpected token '<'".
+  const data = await response.json().catch(() => ({
+    message: `Server error (${response.status}). The API may still be starting up.`,
+  }));
 
   // The server ended this login (idle too long, or the token was revoked).
   if (response.status === 401 && token) {
