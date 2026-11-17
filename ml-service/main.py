@@ -8,12 +8,14 @@ Method: a hybrid of two scorers, mixed with a weight chosen without the
 held-out evaluation requests:
   1. multilingual-e5-small cosine similarity to the worker profiles. The model
      fine-tuned by finetune_matcher.py (models/e5-small-mtaaworks) is used when
-     that folder exists; otherwise the zero-shot model from Hugging Face is used.
+     that folder exists, or when FINETUNED_MODEL_ID names its copy on Hugging
+     Face Hub (as on Azure); otherwise the zero-shot model is used.
   2. character n-gram TF-IDF cosine similarity to the same profiles
 Each scorer rates a category by its best-matching profile. Each request's ten
 category scores are z-scored per scorer, then mixed with EMBEDDING_WEIGHT.
 The returned score is only meaningful for ordering, not as a probability.
 """
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -28,10 +30,13 @@ from trust_api import router as trust_router
 
 PREFIX = "query: "
 FINETUNED_DIR = Path(__file__).parent / "models" / "e5-small-mtaaworks"
+# On Azure the models/ folder isn't deployed; the fine-tuned model is pulled
+# from Hugging Face Hub instead (set FINETUNED_MODEL_ID in the app settings).
+FINETUNED_HUB_ID = os.environ.get("FINETUNED_MODEL_ID")
 
 # Each weight belongs to its own model, so the two always change together.
-if FINETUNED_DIR.exists():
-    MODEL_ID = str(FINETUNED_DIR)
+if FINETUNED_DIR.exists() or FINETUNED_HUB_ID:
+    MODEL_ID = str(FINETUNED_DIR) if FINETUNED_DIR.exists() else FINETUNED_HUB_ID
     MODEL_NAME = "multilingual-e5-small fine-tuned (MtaaWorks)"
     EMBEDDING_WEIGHT = 0.9  # chosen by cross-validation in finetune_matcher.py
 else:
