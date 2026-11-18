@@ -68,8 +68,8 @@ export function Alert({ children }) {
 
 export function AuthLayout({ title, subtitle, children }) {
   return (
-    <div className="theme-light min-h-svh bg-[#cfe3d3] p-2 sm:p-3 md:p-5">
-      <div className="relative flex min-h-[calc(100svh-1rem)] flex-col overflow-hidden rounded-[22px] bg-[#183f35] sm:min-h-[calc(100svh-1.5rem)] sm:rounded-[28px] md:min-h-[calc(100svh-2.5rem)]">
+    <div className="theme-light min-h-svh bg-[#183f35]">
+      <div className="relative flex min-h-svh flex-col overflow-hidden bg-[#183f35]">
         <div className="absolute inset-0" aria-hidden="true">
           {/* Same photo as the landing page: frontend/public/hero-field.jpg. If it is missing, the green shows instead. */}
           <img
