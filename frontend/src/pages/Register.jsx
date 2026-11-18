@@ -4,6 +4,7 @@ import { Search, Wrench } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { Alert, AuthLayout, Button, Field } from '../components/ui';
 import GoogleSignIn, { OrDivider } from '../components/GoogleSignIn';
+import SkillPicker from '../components/SkillPicker';
 
 const ROLES = [
   { value: 'client', title: 'I need help', description: 'Hire a trusted local worker', Icon: Search },
@@ -120,14 +121,9 @@ export default function Register() {
         />
 
         {form.role === 'worker' && (
-          <Field
-            label="Your skill"
-            type="text"
-            name="skill_category"
+          <SkillPicker
             value={form.skill_category}
             onChange={handleChange}
-            placeholder="e.g. plumbing, electrical, cleaning"
-            required
             error={errors.skill_category?.[0]}
           />
         )}

@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { Search, Wrench } from 'lucide-react';
 import { api } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
-import { Alert, Button, Field } from './ui';
+import { Alert, Button } from './ui';
+import SkillPicker from './SkillPicker';
 
 const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 const SCRIPT_SRC = 'https://accounts.google.com/gsi/client';
@@ -157,14 +158,10 @@ export default function GoogleSignIn({ defaultRole = 'client' }) {
         </fieldset>
 
         {role === 'worker' && (
-          <Field
-            label="Your skill"
-            type="text"
-            name="skill_category"
+          <SkillPicker
+            name="google_skill_category"
             value={skill}
             onChange={(e) => setSkill(e.target.value)}
-            placeholder="e.g. plumbing, electrical, cleaning"
-            required
             error={fieldError}
           />
         )}

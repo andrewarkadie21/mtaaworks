@@ -82,6 +82,19 @@ class ProfileTest extends TestCase
         $this->assertFalse((bool) $profile->is_available);
     }
 
+    public function test_worker_skill_must_be_a_listed_skill(): void
+    {
+        $user = $this->makeWorker('Wanjiku', 'wanjiku@example.com');
+        Sanctum::actingAs($user);
+
+        $this->patchJson('/api/profile', ['skill_category' => 'welding'])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('skill_category');
+
+        $this->patchJson('/api/profile', ['skill_category' => 'house cleaning'])->assertOk();
+        $this->assertSame('House Cleaning', $user->workerProfile()->first()->skill_category);
+    }
+
     public function test_password_change_needs_correct_current_password(): void
     {
         Sanctum::actingAs($this->makeClient());

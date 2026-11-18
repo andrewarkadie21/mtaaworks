@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\SkillCategories;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -22,7 +23,7 @@ class ProfileController extends Controller
             ],
             'phone' => ['sometimes', 'nullable', 'string', 'max:20'],
             'preferred_language' => ['sometimes', Rule::in(['en', 'sw', 'sheng'])],
-            'skill_category' => ['sometimes', 'required', 'string', 'max:100'],
+            'skill_category' => ['sometimes', 'required', 'string', SkillCategories::rule()],
             'location' => ['sometimes', 'nullable', 'string', 'max:255'],
             'bio' => ['sometimes', 'nullable', 'string', 'max:1000'],
             'is_available' => ['sometimes', 'boolean'],
@@ -34,6 +35,10 @@ class ProfileController extends Controller
             }
         }
         $user->save();
+
+        if (array_key_exists('skill_category', $data)) {
+            $data['skill_category'] = SkillCategories::normalize($data['skill_category']);
+        }
 
         if ($user->role === 'worker' && $user->workerProfile) {
             $profile = $user->workerProfile;

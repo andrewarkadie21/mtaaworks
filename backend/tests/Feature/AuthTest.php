@@ -28,8 +28,9 @@ class AuthTest extends TestCase
             'role' => 'worker',
         ]);
 
+        // Saved with the listed spelling, whatever case was sent.
         $this->assertDatabaseHas('worker_profiles', [
-            'skill_category' => 'plumbing',
+            'skill_category' => 'Plumbing',
         ]);
     }
 
@@ -66,5 +67,19 @@ class AuthTest extends TestCase
         $response = $this->getJson('/api/me');
 
         $response->assertStatus(401);
+    }
+
+    public function test_a_worker_must_pick_a_listed_skill(): void
+    {
+        $response = $this->postJson('/api/register', [
+            'name' => 'Test Worker',
+            'email' => 'worker@example.com',
+            'password' => 'password123',
+            'role' => 'worker',
+            'skill_category' => 'fundi wa kila kitu',
+        ]);
+
+        $response->assertStatus(422)->assertJsonValidationErrors('skill_category');
+        $this->assertDatabaseMissing('users', ['email' => 'worker@example.com']);
     }
 }

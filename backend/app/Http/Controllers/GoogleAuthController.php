@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\WorkerProfile;
+use App\Support\SkillCategories;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -27,7 +28,7 @@ class GoogleAuthController extends Controller
         $data = $request->validate([
             'credential' => ['required', 'string'],
             'role' => ['nullable', 'in:client,worker'],
-            'skill_category' => ['nullable', 'string', 'max:100'],
+            'skill_category' => ['nullable', 'string', SkillCategories::rule()],
         ]);
 
         $claims = $this->verify($data['credential']);
@@ -81,7 +82,7 @@ class GoogleAuthController extends Controller
             if ($data['role'] === 'worker') {
                 WorkerProfile::create([
                     'user_id' => $user->id,
-                    'skill_category' => $data['skill_category'],
+                    'skill_category' => SkillCategories::normalize($data['skill_category']),
                 ]);
             }
 

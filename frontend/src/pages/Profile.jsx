@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 import { Alert, Button, Field } from '../components/ui';
 import AreaSelect from '../components/AreaSelect';
+import SkillPicker from '../components/SkillPicker';
 import { Avatar, AvailabilityChip, Location, formatDate } from '../components/WorkerBits';
 
 const LANGUAGES = [
@@ -98,7 +99,7 @@ function DetailsForm() {
 
       {isWorker && (
         <>
-          <Field label="Your skill" name="skill_category" value={form.skill_category} onChange={handleChange} required placeholder="e.g. plumbing" error={errors.skill_category?.[0]} />
+          <SkillPicker value={form.skill_category} onChange={handleChange} error={errors.skill_category?.[0]} />
           <AreaSelect label="Location" name="location" value={form.location} onChange={handleChange} error={errors.location?.[0]} />
           <Field label="About you" as="textarea" name="bio" rows={4} value={form.bio} onChange={handleChange} placeholder="Tell clients about your experience." error={errors.bio?.[0]} />
 

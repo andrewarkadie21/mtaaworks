@@ -71,7 +71,7 @@ class GoogleAuthTest extends TestCase
 
         $this->postJson('/api/auth/google', ['credential' => 'tok', 'role' => 'worker', 'skill_category' => 'plumbing'])
             ->assertCreated()
-            ->assertJsonPath('user.worker_profile.skill_category', 'plumbing');
+            ->assertJsonPath('user.worker_profile.skill_category', 'Plumbing');
     }
 
     public function test_worker_without_skill_is_rejected(): void

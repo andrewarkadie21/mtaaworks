@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\WorkerProfile;
 use App\Services\TwoFactorService;
+use App\Support\SkillCategories;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -22,7 +23,7 @@ class AuthController extends Controller
             'role' => ['required', Rule::in(['client', 'worker'])],
             'phone' => ['nullable', 'string', 'max:20'],
             'preferred_language' => ['nullable', Rule::in(['en', 'sw', 'sheng'])],
-            'skill_category' => ['required_if:role,worker', 'nullable', 'string', 'max:100'],
+            'skill_category' => ['required_if:role,worker', 'nullable', 'string', SkillCategories::rule()],
         ]);
 
         $user = DB::transaction(function () use ($data) {
@@ -38,7 +39,7 @@ class AuthController extends Controller
             if ($data['role'] === 'worker') {
                 WorkerProfile::create([
                     'user_id' => $user->id,
-                    'skill_category' => $data['skill_category'],
+                    'skill_category' => SkillCategories::normalize($data['skill_category']),
                 ]);
             }
 
