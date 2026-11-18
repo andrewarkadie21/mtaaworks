@@ -43,8 +43,8 @@ const { pathname } = useLocation()
 const view = VIEW_BY_PATH[pathname] ?? "home"
 const setView = (key) => navigate(PATH_BY_VIEW[key])
   return (
-    <main className="min-h-screen bg-[#cfe3d3] p-3 md:p-5">
-      <section className="relative flex min-h-[calc(100vh-1.5rem)] flex-col overflow-hidden rounded-[28px] bg-[#183f35] md:min-h-[calc(100vh-2.5rem)]">
+    <main className="min-h-screen bg-[#183f35]">
+      <section className="relative flex min-h-screen flex-col overflow-hidden bg-[#183f35]">
         <div className="absolute inset-0">
           {/* Put your photo at frontend/public/hero-field.jpg. If it is missing, the green background shows instead. */}
           <img
