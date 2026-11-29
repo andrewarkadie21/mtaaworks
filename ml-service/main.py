@@ -16,6 +16,7 @@ category scores are z-scored per scorer, then mixed with EMBEDDING_WEIGHT.
 The returned score is only meaningful for ordering, not as a probability.
 """
 import os
+import re
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -49,6 +50,29 @@ DATA_FILE = DATA_DIR / "mtaaworks_dataset.xlsx"
 TRAIN_FILE = DATA_DIR / "train_requests.csv"
 
 state = {}
+
+# Intent rule. The models score what a request MENTIONS, so "kuhama ... bed,
+# fridge na TV" was pulled to Electrical Work by the appliance words even
+# though the job is moving. When a request uses a moving verb and nothing that
+# asks for another service (repair, cleaning, painting, file transfer), Moving
+# is put first. Checked on all 200 dataset requests: fires on 5, all Moving.
+MOVING_CATEGORY = "Moving & Errand Services"
+MOVING_WORDS = re.compile(
+    r"\b(?:ku|na|ni|tu|mna|wana|a|u|nime|ume|ame|tume|nita|uta|ata|tuta|ana|una|tuna|li|ta)?"
+    r"ham(?:a|ia|ie|isha|ishe|ishwa)\b"
+    r"|\b(?:moving|move house|relocat\w*|shifting house|mzigo|mizigo|lori|pickup)\b",
+    re.IGNORECASE,
+)
+OTHER_SERVICE_WORDS = re.compile(
+    r"\b(?:repair\w*|fix\w*|tengenez\w*|rekebish\w*|haiwaki|haifanyi|imeharibika|spoilt|broken"
+    r"|wiring|socket\w*|stima|clean\w*|safi\w*|usafi|deki|paint\w*|retouch\w*|walls?|ukuta|kuta"
+    r"|rangi|picha|photos?|contacts?|files?|data|simu|phone|laptop)\b",
+    re.IGNORECASE,
+)
+
+
+def is_moving_request(text):
+    return bool(MOVING_WORDS.search(text)) and not OTHER_SERVICE_WORDS.search(text)
 
 
 def zscore(values):
@@ -129,6 +153,11 @@ def match(req: MatchRequest):
 
     mixed = EMBEDDING_WEIGHT * zscore(emb_scores) + (1 - EMBEDDING_WEIGHT) * zscore(tfidf_scores)
 
+    intent_rule = is_moving_request(text) and MOVING_CATEGORY in categories
+    if intent_rule:
+        i = categories.index(MOVING_CATEGORY)
+        mixed[i] = max(mixed[i], mixed.max() + 0.5)
+
     results = [
         {
             "category": category,
@@ -139,4 +168,9 @@ def match(req: MatchRequest):
         for i, category in enumerate(categories)
     ]
     results.sort(key=lambda item: -item["score"])
-    return {"model": MODEL_NAME, "weight": EMBEDDING_WEIGHT, "matches": results}
+    return {
+        "model": MODEL_NAME,
+        "weight": EMBEDDING_WEIGHT,
+        "intent_rule": intent_rule,
+        "matches": results,
+    }
