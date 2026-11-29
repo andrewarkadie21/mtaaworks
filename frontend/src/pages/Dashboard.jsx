@@ -219,15 +219,24 @@ function ClientHome({ firstName }) {
           <ul className="flex flex-col gap-3">
             {jobs.slice(0, 3).map((job) => (
               <li key={job.id}>
-                <Link
-                  to={`/jobs/${job.id}/matches`}
-                  className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:bg-brand-soft"
-                >
-                  <span className="min-w-0 truncate text-ink">{job.title}</span>
-                  <span className="shrink-0 rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold capitalize text-brand">
-                    {job.status}
-                  </span>
-                </Link>
+                {job.status === 'open' ? (
+                  <Link
+                    to={`/jobs/${job.id}/matches`}
+                    className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:bg-brand-soft"
+                  >
+                    <span className="min-w-0 truncate text-ink">{job.title}</span>
+                    <span className="shrink-0 rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold capitalize text-brand">
+                      {job.status}
+                    </span>
+                  </Link>
+                ) : (
+                  <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3">
+                    <span className="min-w-0 truncate text-ink">{job.title}</span>
+                    <span className="shrink-0 rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold capitalize text-brand">
+                      {job.status}
+                    </span>
+                  </div>
+                )}
               </li>
             ))}
           </ul>

@@ -78,4 +78,23 @@ class JobMatchingTest extends TestCase
             ->assertOk()
             ->assertJsonCount(0, 'matches');
     }
+
+    public function test_matches_are_refused_for_jobs_that_are_not_open(): void
+    {
+        Http::fake(['*' => Http::response(['matches' => [
+            ['category' => 'Plumbing', 'score' => 0.91],
+        ]], 200)]);
+
+        $client = User::factory()->create(['role' => 'client']);
+        $job = $this->makeJob($client);
+        $job->forceFill(['status' => 'completed'])->save();
+
+        Sanctum::actingAs($client);
+
+        $this->getJson("/api/jobs/{$job->id}/matches")
+            ->assertStatus(409)
+            ->assertJsonPath('message', 'Matches are only available for open jobs.');
+
+        Http::assertNothingSent();
+    }
 }

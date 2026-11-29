@@ -74,6 +74,14 @@ class JobPostingController extends Controller
     {
         abort_unless($job->client_id === $request->user()->id, 403);
 
+        // Matching is only for finding someone; once a job is booked, completed or
+        // cancelled there is nobody left to match.
+        if ($job->status !== 'open') {
+            return response()->json([
+                'message' => 'Matches are only available for open jobs.',
+            ], 409);
+        }
+
         $sort = in_array($request->query('sort'), ['best', 'closest', 'top'], true) ? $request->query('sort') : 'best';
 
         $ranked = $this->matching->rank($job->title . '. ' . $job->description);
@@ -88,7 +96,9 @@ class JobPostingController extends Controller
             ]);
         }
 
-        if (! $job->skill_category) {
+        // Keep the saved category in step with the matcher, so open jobs posted
+        // before a matcher fix get the corrected category too.
+        if ($job->skill_category !== $ranked[0]['category']) {
             $job->skill_category = $ranked[0]['category'];
             $job->save();
         }

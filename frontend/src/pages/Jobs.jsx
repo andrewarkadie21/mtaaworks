@@ -76,7 +76,7 @@ export default function Jobs() {
                 {job.budget && <span>KES {job.budget}</span>}
                 <span>{formatDate(job.created_at)}</span>
               </div>
-              {!isWorker && (
+              {!isWorker && job.status === 'open' && (
                 <Link
                   to={`/jobs/${job.id}/matches`}
                   className="mt-4 inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-brand-fg transition-colors hover:bg-brand-hover"
